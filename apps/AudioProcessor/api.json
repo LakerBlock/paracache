@@ -1,0 +1,573 @@
+{
+    "AudioProcessor": {
+        "CoreProcessing": {
+            "/api/v1/core/convert-audio-files": {
+                "method": "POST",
+                "description": "Convert audio files between different formats while preserving quality.",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input audio file to be converted."
+                    },
+                    {
+                        "name": "targetFormat",
+                        "type": "string",
+                        "required": true,
+                        "description": "Target audio format for conversion.",
+                        "enum": [
+                            "MP3",
+                            "WAV",
+                            "FLAC"
+                        ]
+                    },
+                    {
+                        "name": "bitrate",
+                        "type": "integer",
+                        "required": false,
+                        "description": "Target bitrate in kbps for the converted audio.",
+                        "defaultValue": 192
+                    },
+                    {
+                        "name": "sampleRate",
+                        "type": "integer",
+                        "required": false,
+                        "description": "Target sample rate in Hz.",
+                        "defaultValue": 44100
+                    }
+                ]
+            },
+            "/api/v1/core/edit/trim-audio": {
+                "method": "POST",
+                "description": "Trim audio to extract a specific section.",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input audio file to trim."
+                    },
+                    {
+                        "name": "startTime",
+                        "type": "number",
+                        "required": true,
+                        "description": "Start time in seconds."
+                    },
+                    {
+                        "name": "endTime",
+                        "type": "number",
+                        "required": true,
+                        "description": "End time in seconds."
+                    },
+                    {
+                        "name": "fadeIn",
+                        "type": "number",
+                        "required": false,
+                        "description": "Fade in duration in seconds.",
+                        "defaultValue": 0.0
+                    },
+                    {
+                        "name": "fadeOut",
+                        "type": "number",
+                        "required": false,
+                        "description": "Fade out duration in seconds.",
+                        "defaultValue": 0.0
+                    }
+                ]
+            },
+            "/api/v1/core/edit/merge-audio-files": {
+                "method": "POST",
+                "description": "Merge multiple audio files into one.",
+                "parameters": [
+                    {
+                        "name": "fileInputs",
+                        "type": "array",
+                        "required": true,
+                        "description": "Array of input audio files to merge."
+                    },
+                    {
+                        "name": "crossfadeDuration",
+                        "type": "number",
+                        "required": false,
+                        "description": "Crossfade duration in seconds between files.",
+                        "defaultValue": 0.0
+                    },
+                    {
+                        "name": "outputFormat",
+                        "type": "string",
+                        "required": false,
+                        "description": "Format of the merged output file.",
+                        "enum": [
+                            "MP3",
+                            "WAV",
+                            "FLAC"
+                        ],
+                        "defaultValue": "MP3"
+                    }
+                ]
+            },
+            "/api/v1/core/segment/split-audio": {
+                "method": "POST",
+                "description": "Split an audio file into segments of a specified duration.",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input audio file to be segmented."
+                    },
+                    {
+                        "name": "segmentDuration",
+                        "type": "number",
+                        "required": true,
+                        "description": "Duration in seconds for each segment."
+                    },
+                    {
+                        "name": "overlapDuration",
+                        "type": "number",
+                        "required": false,
+                        "description": "Optional overlap duration in seconds between segments.",
+                        "defaultValue": 0.0
+                    }
+                ]
+            },
+            "/api/v1/core/normalize/normalize-volume": {
+                "method": "POST",
+                "description": "Normalize audio volume to a standard level.",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input audio file to normalize."
+                    },
+                    {
+                        "name": "targetLevel",
+                        "type": "number",
+                        "required": false,
+                        "description": "Target dB level for normalization.",
+                        "defaultValue": -3.0
+                    },
+                    {
+                        "name": "normalizationType",
+                        "type": "string",
+                        "required": false,
+                        "description": "Type of normalization.",
+                        "enum": [
+                            "PEAK",
+                            "RMS",
+                            "LUFS"
+                        ],
+                        "defaultValue": "LUFS"
+                    }
+                ]
+            },
+            "/api/v1/core/channel/convert-channels": {
+                "method": "POST",
+                "description": "Convert audio between mono and stereo.",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input audio file for channel conversion."
+                    },
+                    {
+                        "name": "targetChannels",
+                        "type": "string",
+                        "required": true,
+                        "description": "Desired channel configuration.",
+                        "enum": [
+                            "MONO",
+                            "STEREO"
+                        ]
+                    },
+                    {
+                        "name": "mixingMethod",
+                        "type": "string",
+                        "required": false,
+                        "description": "Method for converting stereo to mono.",
+                        "enum": [
+                            "AVERAGE",
+                            "LEFT_ONLY",
+                            "RIGHT_ONLY"
+                        ],
+                        "defaultValue": "AVERAGE"
+                    }
+                ]
+            },
+            "/api/v1/core/compress/optimize-compression": {
+                "method": "POST",
+                "description": "Optimize audio compression ratio while maintaining quality.",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input audio file to compress."
+                    },
+                    {
+                        "name": "qualityLevel",
+                        "type": "number",
+                        "required": false,
+                        "description": "Quality level (0.0-1.0, where 1.0 is highest).",
+                        "defaultValue": 0.7
+                    },
+                    {
+                        "name": "targetSizeMB",
+                        "type": "number",
+                        "required": false,
+                        "description": "Approximate target file size in MB.",
+                        "defaultValue": 0
+                    },
+                    {
+                        "name": "outputFormat",
+                        "type": "string",
+                        "required": false,
+                        "description": "Format for the compressed output.",
+                        "enum": [
+                            "MP3"
+                        ],
+                        "defaultValue": "MP3"
+                    }
+                ]
+            }
+        },
+        "EffectsEnhancements": {
+            "/api/v1/effects/denoise-audio": {
+                "method": "POST",
+                "description": "Reduce noise and enhance audio quality.",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input audio file to be denoised."
+                    },
+                    {
+                        "name": "noiseReductionLevel",
+                        "type": "number",
+                        "required": false,
+                        "description": "Strength of noise reduction (0.0-1.0).",
+                        "defaultValue": 0.5
+                    },
+                    {
+                        "name": "preserveVoice",
+                        "type": "boolean",
+                        "required": false,
+                        "description": "Preserve voice frequencies during denoise.",
+                        "defaultValue": true
+                    },
+                    {
+                        "name": "outputFormat",
+                        "type": "string",
+                        "required": false,
+                        "description": "Optional output audio format.",
+                        "enum": [
+                            "MP3",
+                            "WAV",
+                            "FLAC"
+                        ],
+                        "defaultValue": "WAV"
+                    }
+                ]
+            },
+            "/api/v1/effects/apply-reverb": {
+                "method": "POST",
+                "description": "Apply reverb effect to the audio.",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input audio file for reverb effect."
+                    },
+                    {
+                        "name": "reverbLevel",
+                        "type": "number",
+                        "required": false,
+                        "description": "Intensity of reverb (0.0-1.0).",
+                        "defaultValue": 0.5
+                    },
+                    {
+                        "name": "outputFormat",
+                        "type": "string",
+                        "required": false,
+                        "description": "Optional output format after applying reverb.",
+                        "enum": [
+                            "MP3",
+                            "WAV",
+                            "FLAC"
+                        ],
+                        "defaultValue": "WAV"
+                    }
+                ]
+            },
+            "/api/v1/effects/shift-pitch": {
+                "method": "POST",
+                "description": "Adjust the pitch of the audio file.",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input audio file for pitch shifting."
+                    },
+                    {
+                        "name": "semitones",
+                        "type": "number",
+                        "required": true,
+                        "description": "Number of semitones to shift (positive for higher pitch, negative for lower)."
+                    },
+                    {
+                        "name": "outputFormat",
+                        "type": "string",
+                        "required": false,
+                        "description": "Optional output format after pitch shifting.",
+                        "enum": [
+                            "MP3",
+                            "WAV",
+                            "FLAC"
+                        ],
+                        "defaultValue": "WAV"
+                    }
+                ]
+            },
+            "/api/v1/effects/change-tempo": {
+                "method": "POST",
+                "description": "Change the tempo of the audio without altering the pitch.",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input audio file for tempo adjustment."
+                    },
+                    {
+                        "name": "tempoFactor",
+                        "type": "number",
+                        "required": true,
+                        "description": "Factor to adjust tempo (e.g., 1.2 for 20% faster)."
+                    },
+                    {
+                        "name": "outputFormat",
+                        "type": "string",
+                        "required": false,
+                        "description": "Optional output format after tempo change.",
+                        "enum": [
+                            "MP3",
+                            "WAV",
+                            "FLAC"
+                        ],
+                        "defaultValue": "WAV"
+                    }
+                ]
+            },
+            "/api/v1/effects/apply-fade": {
+                "method": "POST",
+                "description": "Apply fade in and fade out effects to the audio.",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input audio file for fade effects."
+                    },
+                    {
+                        "name": "fadeInDuration",
+                        "type": "number",
+                        "required": false,
+                        "description": "Fade in duration in seconds.",
+                        "defaultValue": 0.0
+                    },
+                    {
+                        "name": "fadeOutDuration",
+                        "type": "number",
+                        "required": false,
+                        "description": "Fade out duration in seconds.",
+                        "defaultValue": 0.0
+                    },
+                    {
+                        "name": "outputFormat",
+                        "type": "string",
+                        "required": false,
+                        "description": "Optional output format after fade effects.",
+                        "enum": [
+                            "MP3",
+                            "WAV",
+                            "FLAC"
+                        ],
+                        "defaultValue": "WAV"
+                    }
+                ]
+            },
+            "/api/v1/effects/silence/remove-silence": {
+                "method": "POST",
+                "description": "Remove silent segments from an audio file.",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input audio file for silence removal."
+                    },
+                    {
+                        "name": "silenceThreshold",
+                        "type": "number",
+                        "required": false,
+                        "description": "Volume threshold in dB for silence.",
+                        "defaultValue": -40.0
+                    },
+                    {
+                        "name": "minSilenceDuration",
+                        "type": "number",
+                        "required": false,
+                        "description": "Minimum duration in seconds to treat as silence.",
+                        "defaultValue": 0.5
+                    },
+                    {
+                        "name": "outputFormat",
+                        "type": "string",
+                        "required": false,
+                        "description": "Optional output format after silence removal.",
+                        "enum": [
+                            "MP3",
+                            "WAV",
+                            "FLAC"
+                        ],
+                        "defaultValue": "WAV"
+                    }
+                ]
+            },
+            "/api/v1/effects/apply-equalizer": {
+                "method": "POST",
+                "description": "Adjust frequency bands to equalize the audio.",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input audio file for equalization."
+                    },
+                    {
+                        "name": "lowGain",
+                        "type": "number",
+                        "required": false,
+                        "description": "Gain adjustment for low frequencies (in dB).",
+                        "defaultValue": 0.0
+                    },
+                    {
+                        "name": "midGain",
+                        "type": "number",
+                        "required": false,
+                        "description": "Gain adjustment for mid frequencies (in dB).",
+                        "defaultValue": 0.0
+                    },
+                    {
+                        "name": "highGain",
+                        "type": "number",
+                        "required": false,
+                        "description": "Gain adjustment for high frequencies (in dB).",
+                        "defaultValue": 0.0
+                    },
+                    {
+                        "name": "outputFormat",
+                        "type": "string",
+                        "required": false,
+                        "description": "Optional output format after equalization.",
+                        "enum": [
+                            "MP3",
+                            "WAV",
+                            "FLAC"
+                        ],
+                        "defaultValue": "WAV"
+                    }
+                ]
+            }
+        },
+        "MetadataVisualization": {
+            "/api/v1/metadata/read-metadata": {
+                "method": "POST",
+                "description": "Read metadata from an audio file.",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input audio file to read metadata from."
+                    }
+                ]
+            },
+            "/api/v1/metadata/edit-metadata": {
+                "method": "POST",
+                "description": "Edit metadata of an audio file.",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input audio file to edit metadata."
+                    },
+                    {
+                        "name": "title",
+                        "type": "string",
+                        "required": false,
+                        "description": "Title of the track."
+                    },
+                    {
+                        "name": "artist",
+                        "type": "string",
+                        "required": false,
+                        "description": "Artist name."
+                    },
+                    {
+                        "name": "album",
+                        "type": "string",
+                        "required": false,
+                        "description": "Album name."
+                    },
+                    {
+                        "name": "year",
+                        "type": "string",
+                        "required": false,
+                        "description": "Release year."
+                    }
+                ]
+            },
+            "/api/v1/visualization/generate-waveform": {
+                "method": "POST",
+                "description": "Generate a waveform image of the audio file.",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input audio file to generate waveform."
+                    },
+                    {
+                        "name": "width",
+                        "type": "integer",
+                        "required": false,
+                        "description": "Width of the waveform image in pixels.",
+                        "defaultValue": 800
+                    },
+                    {
+                        "name": "height",
+                        "type": "integer",
+                        "required": false,
+                        "description": "Height of the waveform image in pixels.",
+                        "defaultValue": 400
+                    },
+                    {
+                        "name": "color",
+                        "type": "string",
+                        "required": false,
+                        "description": "Color of the waveform.",
+                        "defaultValue": "blue"
+                    }
+                ]
+            }
+        }
+    }
+}

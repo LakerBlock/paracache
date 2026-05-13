@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: image-processor-with-router
+  namespace: tool-env
+spec:
+  selector:
+    matchLabels:
+      app: image-processor-with-router
+  template:
+    metadata:
+      labels:
+        app: image-processor-with-router
+        service: image-processor
+        port: "8006"
+    spec:
+      containers:
+        - name: image-processor
+          image: <your-docker-hub>/image-processor:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8006
+        - name: router
+          image: <your-docker-hub>/router:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8558
+          env:
+            - name: SERVER_NODE_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.hostIP
+            - name: SERVER_HOST_PORT
+              value: "8557"
+            - name: USE_HOST_PORT_MODE
+              value: "false"
+            - name: SERVICE_PORT
+              value: "8006"
+            - name: PROMETHEUS_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: prometheus-config
+                  key: PROMETHEUS_URL

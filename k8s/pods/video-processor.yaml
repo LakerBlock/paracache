@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: video-processor-with-router
+  namespace: tool-env
+spec:
+  selector:
+    matchLabels:
+      app: video-processor-with-router
+  template:
+    metadata:
+      labels:
+        app: video-processor-with-router
+        service: video-processor
+        port: "8008"
+    spec:
+      containers:
+        - name: video-processor
+          image: <your-docker-hub>/video-processor:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8008
+        - name: router
+          image: <your-docker-hub>/router:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8558
+          env:
+            - name: SERVER_NODE_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.hostIP
+            - name: SERVER_HOST_PORT
+              value: "8557"
+            - name: USE_HOST_PORT_MODE
+              value: "false"
+            - name: SERVICE_PORT
+              value: "8008"
+            - name: PROMETHEUS_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: prometheus-config
+                  key: PROMETHEUS_URL

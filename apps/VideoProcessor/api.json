@@ -1,0 +1,1129 @@
+{
+  "VideoProcessor": {
+    "BasicTransforms": {
+      "/api/v1/video/convert-video-files": {
+        "method": "POST",
+        "description": "Convert video between different formats while preserving quality.",
+        "parameters": [
+          {
+            "name": "fileInput",
+            "type": "string($binary)",
+            "required": true,
+            "description": "Input video file to be converted."
+          },
+          {
+            "name": "targetFormat",
+            "type": "string",
+            "required": true,
+            "description": "Target video format for conversion.",
+            "enum": [
+              "MP4",
+              "AVI",
+              "MOV",
+              "MKV",
+              "FLV"
+            ]
+          },
+          {
+            "name": "codec",
+            "type": "string",
+            "required": false,
+            "description": "Video codec to use for encoding.",
+            "enum": [
+              "H264",
+              "H265",
+              "VP9",
+              "MPEG4"
+            ],
+            "defaultValue": "H264"
+          },
+          {
+            "name": "bitrate",
+            "type": "integer",
+            "required": false,
+            "description": "Target bitrate in kbps.",
+            "defaultValue": 2000
+          },
+          {
+            "name": "preserveAudio",
+            "type": "boolean",
+            "required": false,
+            "description": "Whether to preserve audio in output video.",
+            "defaultValue": true
+          }
+        ]
+      },
+      "/api/v1/video/resize-video": {
+        "method": "POST",
+        "description": "Resize video dimensions while optionally maintaining aspect ratio.",
+        "parameters": [
+          {
+            "name": "fileInput",
+            "type": "string($binary)",
+            "required": true,
+            "description": "Input video file to resize."
+          },
+          {
+            "name": "width",
+            "type": "integer",
+            "required": true,
+            "description": "Target width in pixels."
+          },
+          {
+            "name": "height",
+            "type": "integer",
+            "required": true,
+            "description": "Target height in pixels."
+          },
+          {
+            "name": "preserveAspectRatio",
+            "type": "boolean",
+            "required": false,
+            "description": "Whether to maintain original aspect ratio.",
+            "defaultValue": true
+          },
+          {
+            "name": "resizeMethod",
+            "type": "string",
+            "required": false,
+            "description": "Method to use when resizing.",
+            "enum": [
+              "SCALE",
+              "CROP",
+              "LETTERBOX",
+              "STRETCH"
+            ],
+            "defaultValue": "SCALE"
+          }
+        ]
+      },
+      "/api/v1/video/trim-video": {
+        "method": "POST",
+        "description": "Cut out a segment of video between specified start and end times.",
+        "parameters": [
+          {
+            "name": "fileInput",
+            "type": "string($binary)",
+            "required": true,
+            "description": "Input video file to trim."
+          },
+          {
+            "name": "startTime",
+            "type": "number",
+            "required": true,
+            "description": "Start time in seconds."
+          },
+          {
+            "name": "endTime",
+            "type": "number",
+            "required": true,
+            "description": "End time in seconds."
+          },
+          {
+            "name": "preserveAudio",
+            "type": "boolean",
+            "required": false,
+            "description": "Whether to preserve audio in trimmed segment.",
+            "defaultValue": true
+          },
+          {
+            "name": "outputFormat",
+            "type": "string",
+            "required": false,
+            "description": "Format of output video.",
+            "enum": [
+              "MP4",
+              "AVI",
+              "MOV",
+              "WEBM",
+              "MKV"
+            ],
+            "defaultValue": "MP4"
+          }
+        ]
+      },
+      "/api/v1/video/merge-video": {
+        "method": "POST",
+        "description": "Combine multiple video files into a single video.",
+        "parameters": [
+          {
+            "name": "fileInputs",
+            "type": "array",
+            "required": true,
+            "description": "Array of input video files to merge."
+          },
+          {
+            "name": "transitionType",
+            "type": "string",
+            "required": false,
+            "description": "Type of transition between videos.",
+            "enum": [
+              "NONE",
+              "FADE",
+              "CROSSFADE"
+            ],
+            "defaultValue": "NONE"
+          },
+          {
+            "name": "transitionDuration",
+            "type": "number",
+            "required": false,
+            "description": "Duration of transition in seconds.",
+            "defaultValue": 1.0
+          },
+          {
+            "name": "outputFormat",
+            "type": "string",
+            "required": false,
+            "description": "Format of output video.",
+            "enum": [
+              "MP4",
+              "AVI",
+              "MOV",
+              "WEBM",
+              "MKV"
+            ],
+            "defaultValue": "MP4"
+          }
+        ]
+      },
+      "/api/v1/video/rotate-video": {
+        "method": "POST",
+        "description": "Rotate or flip the video.",
+        "parameters": [
+          {
+            "name": "fileInput",
+            "type": "string($binary)",
+            "required": true,
+            "description": "Input video file to rotate or flip."
+          },
+          {
+            "name": "rotationAngle",
+            "type": "integer",
+            "required": false,
+            "description": "Rotation angle in degrees (90, 180, 270).",
+            "enum": [
+              0,
+              90,
+              180,
+              270
+            ],
+            "defaultValue": 90
+          },
+          {
+            "name": "flipHorizontal",
+            "type": "boolean",
+            "required": false,
+            "description": "Flip video horizontally.",
+            "defaultValue": false
+          },
+          {
+            "name": "flipVertical",
+            "type": "boolean",
+            "required": false,
+            "description": "Flip video vertically.",
+            "defaultValue": false
+          }
+        ]
+      },
+      "/api/v1/video/framerate-video": {
+        "method": "POST",
+        "description": "Convert video to different frame rate.",
+        "parameters": [
+          {
+            "name": "fileInput",
+            "type": "string($binary)",
+            "required": true,
+            "description": "Input video file to process."
+          },
+          {
+            "name": "targetFps",
+            "type": "number",
+            "required": true,
+            "description": "Target frames per second (e.g., 24, 30, 60)."
+          },
+          {
+            "name": "interpolationMethod",
+            "type": "string",
+            "required": false,
+            "description": "Method to use for frame interpolation.",
+            "enum": [
+              "DUPLICATE",
+              "BLEND"
+            ],
+            "defaultValue": "BLEND"
+          }
+        ]
+      },
+      "/api/v1/video/split-video": {
+        "method": "POST",
+        "description": "Split a video into multiple segments of equal duration.",
+        "parameters": [
+          {
+            "name": "fileInput",
+            "type": "string($binary)",
+            "required": true,
+            "description": "Input video file to split."
+          },
+          {
+            "name": "segmentDuration",
+            "type": "number",
+            "required": true,
+            "description": "Duration of each segment in seconds."
+          },
+          {
+            "name": "overlapDuration",
+            "type": "number",
+            "required": false,
+            "description": "Overlap between segments in seconds.",
+            "defaultValue": 0.0
+          },
+          {
+            "name": "outputFormat",
+            "type": "string",
+            "required": false,
+            "description": "Format of output segments.",
+            "enum": [
+              "MP4",
+              "AVI",
+              "MOV",
+              "WEBM",
+              "MKV"
+            ],
+            "defaultValue": "MP4"
+          }
+        ],
+        "response": {
+          "type": "application/zip",
+          "description": "ZIP archive containing all video segments"
+        }
+      }
+    },
+    "AudioManipulation": {
+      "/api/v1/video/extract-audio-track": {
+        "method": "POST",
+        "description": "Extract audio from video file.",
+        "parameters": [
+          {
+            "name": "fileInput",
+            "type": "string($binary)",
+            "required": true,
+            "description": "Input video file to extract audio from."
+          },
+          {
+            "name": "audioFormat",
+            "type": "string",
+            "required": false,
+            "description": "Output audio format.",
+            "enum": [
+              "MP3",
+              "WAV",
+              "FLAC"
+            ],
+            "defaultValue": "MP3"
+          },
+          {
+            "name": "audioBitrate",
+            "type": "integer",
+            "required": false,
+            "description": "Audio bitrate in kbps.",
+            "defaultValue": 192
+          }
+        ]
+      },
+      "/api/v1/video/replace-audio-track": {
+        "method": "POST",
+        "description": "Replace audio track in video with a new audio file.",
+        "parameters": [
+          {
+            "name": "videoInput",
+            "type": "string($binary)",
+            "required": true,
+            "description": "Input video file to modify."
+          },
+          {
+            "name": "audioInput",
+            "type": "string($binary)",
+            "required": true,
+            "description": "Audio file to use as new soundtrack."
+          },
+          {
+            "name": "mixAudio",
+            "type": "boolean",
+            "required": false,
+            "description": "Whether to mix with existing audio or completely replace it.",
+            "defaultValue": false
+          },
+          {
+            "name": "audioVolume",
+            "type": "number",
+            "required": false,
+            "description": "Volume adjustment factor for new audio (0.0-2.0).",
+            "defaultValue": 1.0
+          },
+          {
+            "name": "outputFormat",
+            "type": "string",
+            "required": false,
+            "description": "Format of output video.",
+            "enum": [
+              "MP4",
+              "AVI",
+              "MOV",
+              "WEBM",
+              "MKV"
+            ],
+            "defaultValue": "MP4"
+          }
+        ]
+      },
+      "/api/v1/video/adjust-audio-volume": {
+        "method": "POST",
+        "description": "Adjust audio volume in a video.",
+        "parameters": [
+          {
+            "name": "fileInput",
+            "type": "string($binary)",
+            "required": true,
+            "description": "Input video file to process."
+          },
+          {
+            "name": "volumeFactor",
+            "type": "number",
+            "required": true,
+            "description": "Volume multiplier (0.0-2.0, where 1.0 is original volume)."
+          },
+          {
+            "name": "normalizeAudio",
+            "type": "boolean",
+            "required": false,
+            "description": "Whether to normalize audio after adjustment.",
+            "defaultValue": false
+          }
+        ]
+      },
+      "/api/v1/video/add-background-music": {
+        "method": "POST",
+        "description": "Add background music to video with volume control.",
+        "parameters": [
+          {
+            "name": "videoInput",
+            "type": "string($binary)",
+            "required": true,
+            "description": "Input video file to process."
+          },
+          {
+            "name": "musicInput",
+            "type": "string($binary)",
+            "required": true,
+            "description": "Music file to add as background."
+          },
+          {
+            "name": "musicVolume",
+            "type": "number",
+            "required": false,
+            "description": "Volume of background music (0.0-1.0).",
+            "defaultValue": 0.3
+          },
+          {
+            "name": "originalAudioVolume",
+            "type": "number",
+            "required": false,
+            "description": "Volume of original audio (0.0-1.0).",
+            "defaultValue": 1.0
+          },
+          {
+            "name": "loopMusic",
+            "type": "boolean",
+            "required": false,
+            "description": "Whether to loop music if shorter than video.",
+            "defaultValue": true
+          }
+        ]
+      },
+      "/api/v1/video/fade-audio": {
+        "method": "POST",
+        "description": "Add fade-in and fade-out effects to video audio.",
+        "parameters": [
+          {
+            "name": "fileInput",
+            "type": "string($binary)",
+            "required": true,
+            "description": "Input video file to process."
+          },
+          {
+            "name": "fadeInDuration",
+            "type": "number",
+            "required": false,
+            "description": "Duration of audio fade-in in seconds.",
+            "defaultValue": 2.0
+          },
+          {
+            "name": "fadeOutDuration",
+            "type": "number",
+            "required": false,
+            "description": "Duration of audio fade-out in seconds.",
+            "defaultValue": 2.0
+          },
+          {
+            "name": "fadeType",
+            "type": "string",
+            "required": false,
+            "description": "Type of fade curve to apply.",
+            "enum": [
+              "LINEAR",
+              "EXPONENTIAL",
+              "LOGARITHMIC"
+            ],
+            "defaultValue": "LINEAR"
+          }
+        ]
+      }
+    },
+    "EnhancementEffects": {
+      "/api/v1/video/enhance-video-colors": {
+        "method": "POST",
+        "description": "Enhance video colors and apply color correction.",
+        "parameters": [
+          {
+            "name": "fileInput",
+            "type": "string($binary)",
+            "required": true,
+            "description": "Input video file to enhance."
+          },
+          {
+            "name": "brightness",
+            "type": "number",
+            "required": false,
+            "description": "Brightness adjustment (-1.0 to 1.0).",
+            "defaultValue": 0.0
+          },
+          {
+            "name": "contrast",
+            "type": "number",
+            "required": false,
+            "description": "Contrast adjustment (-1.0 to 1.0).",
+            "defaultValue": 0.0
+          },
+          {
+            "name": "saturation",
+            "type": "number",
+            "required": false,
+            "description": "Saturation adjustment (-1.0 to 1.0).",
+            "defaultValue": 0.0
+          }
+        ]
+      },
+      "/api/v1/video/apply-video-filter": {
+        "method": "POST",
+        "description": "Apply visual filter effects to video.",
+        "parameters": [
+          {
+            "name": "fileInput",
+            "type": "string($binary)",
+            "required": true,
+            "description": "Input video file to process."
+          },
+          {
+            "name": "filterType",
+            "type": "string",
+            "required": true,
+            "description": "Type of filter to apply.",
+            "enum": [
+              "SEPIA",
+              "GRAYSCALE",
+              "BLUR",
+              "SHARPEN",
+              "NEGATIVE"
+            ]
+          },
+          {
+            "name": "filterIntensity",
+            "type": "number",
+            "required": false,
+            "description": "Intensity of filter effect (0.0-1.0).",
+            "defaultValue": 1.0
+          }
+        ]
+      },
+      "/api/v1/video/add-video-watermark": {
+        "method": "POST",
+        "description": "Add watermark image or text to video.",
+        "parameters": [
+          {
+            "name": "fileInput",
+            "type": "string($binary)",
+            "required": true,
+            "description": "Input video file to watermark."
+          },
+          {
+            "name": "watermarkType",
+            "type": "string",
+            "required": true,
+            "description": "Type of watermark to add.",
+            "enum": [
+              "IMAGE",
+              "TEXT"
+            ]
+          },
+          {
+            "name": "watermarkImage",
+            "type": "string($binary)",
+            "required": false,
+            "description": "Image file to use as watermark (required if type is IMAGE)."
+          },
+          {
+            "name": "watermarkText",
+            "type": "string",
+            "required": false,
+            "description": "Text to use as watermark (required if type is TEXT)."
+          },
+          {
+            "name": "position",
+            "type": "string",
+            "required": false,
+            "description": "Position of watermark.",
+            "enum": [
+              "TOP_LEFT",
+              "TOP_RIGHT",
+              "BOTTOM_LEFT",
+              "BOTTOM_RIGHT",
+              "CENTER"
+            ],
+            "defaultValue": "BOTTOM_RIGHT"
+          },
+          {
+            "name": "opacity",
+            "type": "number",
+            "required": false,
+            "description": "Opacity of watermark (0.0-1.0).",
+            "defaultValue": 0.7
+          }
+        ]
+      },
+      "/api/v1/video/adjust-video-speed": {
+        "method": "POST",
+        "description": "Adjust playback speed of video.",
+        "parameters": [
+          {
+            "name": "fileInput",
+            "type": "string($binary)",
+            "required": true,
+            "description": "Input video file to process."
+          },
+          {
+            "name": "speedFactor",
+            "type": "number",
+            "required": true,
+            "description": "Speed multiplier (0.25 to 4.0, where 1.0 is original speed)."
+          },
+          {
+            "name": "adjustAudioPitch",
+            "type": "boolean",
+            "required": false,
+            "description": "Whether to adjust audio pitch with speed change.",
+            "defaultValue": true
+          }
+        ]
+      },
+      "/api/v1/video/chromakey-basic": {
+        "method": "POST",
+        "description": "Apply basic chroma key (green/blue screen) effect to video.",
+        "parameters": [
+          {
+            "name": "fileInput",
+            "type": "string($binary)",
+            "required": true,
+            "description": "Input video file with green/blue screen."
+          },
+          {
+            "name": "keyColor",
+            "type": "string",
+            "required": false,
+            "description": "Color to key out (hex code or color name).",
+            "defaultValue": "#00FF00"
+          },
+          {
+            "name": "similarity",
+            "type": "number",
+            "required": false,
+            "description": "Color similarity threshold (0.0-1.0).",
+            "defaultValue": 0.4
+          },
+          {
+            "name": "backgroundImage",
+            "type": "string($binary)",
+            "required": false,
+            "description": "Optional background image to replace keyed color."
+          }
+        ]
+      }
+    },
+    "AdvancedEditing": {
+      "/api/v1/video/add-video-text": {
+        "method": "POST",
+        "description": "Add text overlay or subtitles to video.",
+        "parameters": [
+          {
+            "name": "fileInput",
+            "type": "string($binary)",
+            "required": true,
+            "description": "Input video file to process."
+          },
+          {
+            "name": "text",
+            "type": "string",
+            "required": true,
+            "description": "Text content to display."
+          },
+          {
+            "name": "startTime",
+            "type": "number",
+            "required": false,
+            "description": "Start time in seconds for text display.",
+            "defaultValue": 0.0
+          },
+          {
+            "name": "endTime",
+            "type": "number",
+            "required": false,
+            "description": "End time in seconds for text display (0 means end of video).",
+            "defaultValue": 0.0
+          },
+          {
+            "name": "fontName",
+            "type": "string",
+            "required": false,
+            "description": "Font to use for text.",
+            "defaultValue": "Arial"
+          },
+          {
+            "name": "fontSize",
+            "type": "integer",
+            "required": false,
+            "description": "Font size in points.",
+            "defaultValue": 32
+          },
+          {
+            "name": "textColor",
+            "type": "string",
+            "required": false,
+            "description": "Color of text (hex code or color name).",
+            "defaultValue": "white"
+          },
+          {
+            "name": "position",
+            "type": "string",
+            "required": false,
+            "description": "Position of text overlay.",
+            "enum": [
+              "TOP",
+              "BOTTOM",
+              "CENTER",
+              "CUSTOM"
+            ],
+            "defaultValue": "BOTTOM"
+          }
+        ]
+      },
+      "/api/v1/video/create-video-pictureinpicture": {
+        "method": "POST",
+        "description": "Create picture-in-picture effect with two videos.",
+        "parameters": [
+          {
+            "name": "mainVideo",
+            "type": "string($binary)",
+            "required": true,
+            "description": "Main (background) video file."
+          },
+          {
+            "name": "pipVideo",
+            "type": "string($binary)",
+            "required": true,
+            "description": "Picture-in-picture (overlay) video file."
+          },
+          {
+            "name": "pipPosition",
+            "type": "string",
+            "required": false,
+            "description": "Position of the PiP video.",
+            "enum": [
+              "TOP_LEFT",
+              "TOP_RIGHT",
+              "BOTTOM_LEFT",
+              "BOTTOM_RIGHT",
+              "CENTER"
+            ],
+            "defaultValue": "BOTTOM_RIGHT"
+          },
+          {
+            "name": "pipSize",
+            "type": "number",
+            "required": false,
+            "description": "Size of PiP as fraction of main video (0.1-0.5).",
+            "defaultValue": 0.25
+          },
+          {
+            "name": "startTime",
+            "type": "number",
+            "required": false,
+            "description": "Start time in seconds for PiP effect.",
+            "defaultValue": 0.0
+          },
+          {
+            "name": "endTime",
+            "type": "number",
+            "required": false,
+            "description": "End time in seconds for PiP effect (0 means end of video).",
+            "defaultValue": 0.0
+          }
+        ]
+      },
+      "/api/v1/video/reverse-video": {
+        "method": "POST",
+        "description": "Create a reversed version of the video.",
+        "parameters": [
+          {
+            "name": "fileInput",
+            "type": "string($binary)",
+            "required": true,
+            "description": "Input video file to reverse."
+          },
+          {
+            "name": "reverseAudio",
+            "type": "boolean",
+            "required": false,
+            "description": "Whether to reverse audio too.",
+            "defaultValue": true
+          }
+        ]
+      },
+      "/api/v1/video/splitscreen-video": {
+        "method": "POST",
+        "description": "Create split-screen composition with multiple videos.",
+        "parameters": [
+          {
+            "name": "fileInputs",
+            "type": "array",
+            "required": true,
+            "description": "Array of input video files for split screen (2-4 videos)."
+          },
+          {
+            "name": "layout",
+            "type": "string",
+            "required": false,
+            "description": "Split-screen layout configuration.",
+            "enum": [
+              "HORIZONTAL_2",
+              "VERTICAL_2",
+              "QUAD"
+            ],
+            "defaultValue": "HORIZONTAL_2"
+          },
+          {
+            "name": "borderWidth",
+            "type": "integer",
+            "required": false,
+            "description": "Width of borders between videos in pixels.",
+            "defaultValue": 2
+          },
+          {
+            "name": "borderColor",
+            "type": "string",
+            "required": false,
+            "description": "Color of borders (hex code or color name).",
+            "defaultValue": "black"
+          }
+        ]
+      }
+    },
+    "CompressionOptimization": {
+      "/api/v1/video/compress-video": {
+        "method": "POST",
+        "description": "Compress video file while balancing quality and size.",
+        "parameters": [
+          {
+            "name": "fileInput",
+            "type": "string($binary)",
+            "required": true,
+            "description": "Input video file to compress."
+          },
+          {
+            "name": "targetSize",
+            "type": "integer",
+            "required": false,
+            "description": "Target file size in MB (0 for auto).",
+            "defaultValue": 0
+          },
+          {
+            "name": "compressionLevel",
+            "type": "string",
+            "required": false,
+            "description": "Compression quality level.",
+            "enum": [
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "VERY_HIGH"
+            ],
+            "defaultValue": "MEDIUM"
+          },
+          {
+            "name": "reduceResolution",
+            "type": "boolean",
+            "required": false,
+            "description": "Allow reducing resolution to achieve compression.",
+            "defaultValue": true
+          },
+          {
+            "name": "outputFormat",
+            "type": "string",
+            "required": false,
+            "description": "Format of compressed video.",
+            "enum": [
+              "MP4",
+              "WEBM",
+              "MKV"
+            ],
+            "defaultValue": "MP4"
+          }
+        ]
+      },
+      "/api/v1/video/optimize-video-streaming": {
+        "method": "POST",
+        "description": "Optimize video for web streaming.",
+        "parameters": [
+          {
+            "name": "fileInput",
+            "type": "string($binary)",
+            "required": true,
+            "description": "Input video file to optimize."
+          },
+          {
+            "name": "targetPlatform",
+            "type": "string",
+            "required": false,
+            "description": "Target streaming platform.",
+            "enum": [
+              "WEB",
+              "YOUTUBE",
+              "FACEBOOK",
+              "INSTAGRAM",
+              "TWITTER"
+            ],
+            "defaultValue": "WEB"
+          },
+          {
+            "name": "qualityLevel",
+            "type": "string",
+            "required": false,
+            "description": "Quality level for streaming.",
+            "enum": [
+              "SD",
+              "HD",
+              "FULL_HD",
+              "ULTRA_HD"
+            ],
+            "defaultValue": "HD"
+          },
+          {
+            "name": "enableFastStart",
+            "type": "boolean",
+            "required": false,
+            "description": "Optimize for fast playback start.",
+            "defaultValue": true
+          }
+        ]
+      },
+      "/api/v1/video/optimize-video-device": {
+        "method": "POST",
+        "description": "Optimize video for specific device playback.",
+        "parameters": [
+          {
+            "name": "fileInput",
+            "type": "string($binary)",
+            "required": true,
+            "description": "Input video file to optimize."
+          },
+          {
+            "name": "targetDevice",
+            "type": "string",
+            "required": true,
+            "description": "Target device category.",
+            "enum": [
+              "MOBILE",
+              "TABLET",
+              "TV",
+              "DESKTOP"
+            ]
+          },
+          {
+            "name": "maxResolution",
+            "type": "string",
+            "required": false,
+            "description": "Maximum resolution for optimized video.",
+            "enum": [
+              "480p",
+              "720p",
+              "1080p",
+              "2K",
+              "4K"
+            ],
+            "defaultValue": "1080p"
+          }
+        ]
+      }
+    },
+    "AnalysisExtraction": {
+      "/api/v1/video/extract-video-frames": {
+        "method": "POST",
+        "description": "Extract frames from video as image sequence.",
+        "parameters": [
+          {
+            "name": "fileInput",
+            "type": "string($binary)",
+            "required": true,
+            "description": "Input video file to extract frames from."
+          },
+          {
+            "name": "frameRate",
+            "type": "number",
+            "required": false,
+            "description": "Rate of frame extraction (frames per second, 0 for keyframes only).",
+            "defaultValue": 1.0
+          },
+          {
+            "name": "startTime",
+            "type": "number",
+            "required": false,
+            "description": "Start time in seconds.",
+            "defaultValue": 0.0
+          },
+          {
+            "name": "endTime",
+            "type": "number",
+            "required": false,
+            "description": "End time in seconds (0 for end of video).",
+            "defaultValue": 0.0
+          },
+          {
+            "name": "imageFormat",
+            "type": "string",
+            "required": false,
+            "description": "Output image format.",
+            "enum": [
+              "JPG",
+              "PNG",
+              "WEBP"
+            ],
+            "defaultValue": "JPG"
+          },
+          {
+            "name": "imageQuality",
+            "type": "integer",
+            "required": false,
+            "description": "Quality of output images (1-100).",
+            "defaultValue": 90
+          }
+        ]
+      },
+      "/api/v1/video/create-video-thumbnail": {
+        "method": "POST",
+        "description": "Generate thumbnail image from video.",
+        "parameters": [
+          {
+            "name": "fileInput",
+            "type": "string($binary)",
+            "required": true,
+            "description": "Input video file to create thumbnail from."
+          },
+          {
+            "name": "timeOffset",
+            "type": "number",
+            "required": false,
+            "description": "Time in seconds to capture thumbnail (negative values for percentage from end).",
+            "defaultValue": 0.0
+          },
+          {
+            "name": "width",
+            "type": "integer",
+            "required": false,
+            "description": "Width of thumbnail in pixels (0 for auto).",
+            "defaultValue": 0
+          },
+          {
+            "name": "height",
+            "type": "integer",
+            "required": false,
+            "description": "Height of thumbnail in pixels (0 for auto).",
+            "defaultValue": 0
+          },
+          {
+            "name": "imageFormat",
+            "type": "string",
+            "required": false,
+            "description": "Output image format.",
+            "enum": [
+              "JPG",
+              "PNG",
+              "WEBP"
+            ],
+            "defaultValue": "JPG"
+          }
+        ]
+      },
+      "/api/v1/video/extract-video-info": {
+        "method": "POST",
+        "description": "Extract comprehensive metadata and technical information from video.",
+        "parameters": [
+          {
+            "name": "fileInput",
+            "type": "string($binary)",
+            "required": true,
+            "description": "Input video file to analyze."
+          },
+          {
+            "name": "includeStreams",
+            "type": "boolean",
+            "required": false,
+            "description": "Include detailed stream information.",
+            "defaultValue": true
+          },
+          {
+            "name": "includeChapters",
+            "type": "boolean",
+            "required": false,
+            "description": "Include chapter information if available.",
+            "defaultValue": true
+          }
+        ]
+      },
+      "/api/v1/video/detect-video-scenes-basic": {
+        "method": "POST",
+        "description": "Basic scene change detection using simple threshold analysis.",
+        "parameters": [
+          {
+            "name": "fileInput",
+            "type": "string($binary)",
+            "required": true,
+            "description": "Input video file to analyze."
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "required": false,
+            "description": "Threshold for scene change detection (0.1-1.0).",
+            "defaultValue": 0.4
+          },
+          {
+            "name": "minSceneDuration",
+            "type": "number",
+            "required": false,
+            "description": "Minimum scene duration in seconds.",
+            "defaultValue": 1.0
+          }
+        ]
+      }
+    }
+  }
+}

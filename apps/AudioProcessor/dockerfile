@@ -1,0 +1,42 @@
+# Use Python 3.11-slim as the base image  
+FROM swr.cn-north-4.myhuaweicloud.com/ddn-k8s/docker.io/python:3.11-slim
+
+# Set working directory  
+WORKDIR /app  
+
+# Install system dependencies needed for audio processing and python-magic support
+RUN set -eux; \
+    # 1) Remove official debian.sources to avoid accessing deb.debian.org
+    rm -f /etc/apt/sources.list.d/debian.sources; \
+    \
+    # 2) Write Alibaba Cloud mirror sources (change bookworm to bullseye if official reverts back)
+    printf '%s\n' \
+      "deb https://mirrors.aliyun.com/debian bookworm main contrib non-free non-free-firmware" \
+      "deb https://mirrors.aliyun.com/debian bookworm-updates main contrib non-free non-free-firmware" \
+      "deb https://mirrors.aliyun.com/debian-security bookworm-security main contrib non-free non-free-firmware" \
+      > /etc/apt/sources.list; \
+    \
+    # 3) Update index and install dependencies
+    apt-get update -o Acquire::CompressionTypes::Order::=gz; \
+    apt-get install -y --no-install-recommends \
+        ffmpeg \
+        libsndfile1 \
+        libmagic-dev \
+        build-essential \
+        gcc; \
+    \
+    # 4) Clean cache
+    rm -rf /var/lib/apt/lists/*
+
+# Install Python dependencies  
+COPY requirements.txt .  
+RUN pip install -i https://mirrors.aliyun.com/pypi/simple/ --no-cache-dir -r requirements.txt  
+
+# Copy application code  
+COPY . .  
+
+# Expose the port the app will run on  
+EXPOSE 8007
+
+# Command to run the application  
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8007"]  

@@ -1,0 +1,20 @@
+# Use official Python 3.11 image as base image  
+FROM swr.cn-north-4.myhuaweicloud.com/ddn-k8s/docker.io/python:3.11-slim
+
+# Set working directory  
+WORKDIR /app  
+
+# Copy requirements file to working directory  
+COPY requirements.txt .  
+
+# Install dependencies  
+RUN pip install -i https://mirrors.aliyun.com/pypi/simple/ --no-cache-dir -r requirements.txt  
+
+# Copy router_server.py file to container  
+COPY router_server.py .  
+
+# Expose port  
+EXPOSE 8558  
+
+# Start FastAPI application  
+CMD ["uvicorn", "router_server:app", "--host", "0.0.0.0", "--port", "8558"]  

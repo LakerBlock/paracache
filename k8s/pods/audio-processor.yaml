@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: audio-processor-with-router
+  namespace: tool-env
+spec:
+  selector:
+    matchLabels:
+      app: audio-processor-with-router
+  template:
+    metadata:
+      labels:
+        app: audio-processor-with-router
+        service: audio-processor
+        port: "8007"
+    spec:
+      containers:
+        - name: audio-processor
+          image: <your-docker-hub>/audio-processor:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8007
+        - name: router
+          image: <your-docker-hub>/router:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8558
+          env:
+            - name: SERVER_NODE_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.hostIP
+            - name: SERVER_HOST_PORT
+              value: "8557"
+            - name: USE_HOST_PORT_MODE
+              value: "false"
+            - name: SERVICE_PORT
+              value: "8007"
+            - name: PROMETHEUS_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: prometheus-config
+                  key: PROMETHEUS_URL

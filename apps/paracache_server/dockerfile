@@ -1,0 +1,44 @@
+# Use official Python image as base image
+FROM swr.cn-north-4.myhuaweicloud.com/ddn-k8s/docker.io/python:3.11-slim
+
+# Set working directory
+WORKDIR /app  
+
+# Update package list and install traceroute
+RUN set -eux; \
+    # 1) Remove built-in debian.sources to avoid accessing deb.debian.org
+    rm -f /etc/apt/sources.list.d/debian.sources; \
+    \
+    # 2) Write Alibaba Cloud Debian sources
+    printf '%s\n' \
+      "deb https://mirrors.aliyun.com/debian bookworm main contrib non-free non-free-firmware" \
+      "deb https://mirrors.aliyun.com/debian bookworm-updates main contrib non-free non-free-firmware" \
+      "deb https://mirrors.aliyun.com/debian-security bookworm-security main contrib non-free non-free-firmware" \
+      > /etc/apt/sources.list; \
+    \
+    # 3) Update index and install traceroute
+    DEBIAN_FRONTEND=noninteractive \
+    apt-get update -o Acquire::CompressionTypes::Order::=gz; \
+    apt-get install -y --no-install-recommends \
+        traceroute; \
+    \
+    # 4) Clean cache to reduce image size
+    rm -rf /var/lib/apt/lists/*
+
+# Copy requirements.txt file to container
+COPY requirements.txt .  
+
+# Install project dependencies
+RUN pip install -i https://mirrors.aliyun.com/pypi/simple/ --no-cache-dir -r requirements.txt  
+
+
+# Copy entire project files to container
+COPY . .  
+
+EXPOSE 8557
+
+# Set PYTHONPATH environment variable to ensure modules can be imported correctly
+ENV PYTHONPATH="/app/paracache_server:${PYTHONPATH}"  
+
+# Set container startup command to run server_cli.py
+CMD ["python", "-m", "paracache_server.services.server.server_cli", "--log-level", "info"]  

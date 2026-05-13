@@ -1,0 +1,3666 @@
+{
+  "edit_metadata": {
+    "tool_name": "edit_metadata",
+    "app_name": "audio_processor",
+    "module_path": "tools.audio_processor.metadata_visualization.edit-metadata",
+    "description": "Edit metadata of an audio file.",
+    "args": {
+      "fileInput": {
+        "description": "Input audio file to edit metadata.",
+        "type": "array"
+      },
+      "title": {
+        "description": "Title of the track.",
+        "type": "string"
+      },
+      "artist": {
+        "description": "Artist name.",
+        "type": "string"
+      },
+      "album": {
+        "description": "Album name.",
+        "type": "string"
+      },
+      "year": {
+        "description": "Release year.",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "title",
+      "artist",
+      "album",
+      "year"
+    ],
+    "source_file": "edit-metadata.py",
+    "category_path": "metadata_visualization"
+  },
+  "read_metadata": {
+    "tool_name": "read_metadata",
+    "app_name": "audio_processor",
+    "module_path": "tools.audio_processor.metadata_visualization.read-metadata",
+    "description": "Read metadata from an audio file.",
+    "args": {
+      "fileInput": {
+        "description": "Input audio file to read metadata from.",
+        "type": "array"
+      }
+    },
+    "required_args": [
+      "fileInput"
+    ],
+    "source_file": "read-metadata.py",
+    "category_path": "metadata_visualization"
+  },
+  "generate_waveform": {
+    "tool_name": "generate_waveform",
+    "app_name": "audio_processor",
+    "module_path": "tools.audio_processor.metadata_visualization.generate-waveform",
+    "description": "Generate a waveform image of the audio file.",
+    "args": {
+      "fileInput": {
+        "description": "Input audio file to generate waveform.",
+        "type": "array"
+      },
+      "width": {
+        "description": "Width of the waveform image in pixels. Default: 800.",
+        "type": "integer"
+      },
+      "height": {
+        "description": "Height of the waveform image in pixels. Default: 400.",
+        "type": "integer"
+      },
+      "color": {
+        "description": "Color of the waveform. Default: 'blue'.",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "width",
+      "height",
+      "color"
+    ],
+    "source_file": "generate-waveform.py",
+    "category_path": "metadata_visualization"
+  },
+  "convert_channels": {
+    "tool_name": "convert_channels",
+    "app_name": "audio_processor",
+    "module_path": "tools.audio_processor.core_processing.convert-channels",
+    "description": "Convert audio between mono and stereo.",
+    "args": {
+      "fileInput": {
+        "description": "Input audio file for channel conversion.",
+        "type": "array"
+      },
+      "targetChannels": {
+        "description": "Desired channel configuration. Options: 'MONO', 'STEREO'. Required.",
+        "type": "string"
+      },
+      "mixingMethod": {
+        "description": "Method for converting stereo to mono. Options: 'AVERAGE', 'LEFT_ONLY', 'RIGHT_ONLY'. Default: 'AVERAGE'.",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "targetChannels",
+      "mixingMethod"
+    ],
+    "source_file": "convert-channels.py",
+    "category_path": "core_processing"
+  },
+  "merge_audio_files": {
+    "tool_name": "merge_audio_files",
+    "app_name": "audio_processor",
+    "module_path": "tools.audio_processor.core_processing.merge-audio-files",
+    "description": "Merge multiple audio files into one.",
+    "args": {
+      "fileInput": {
+        "description": "Input files to be operated.",
+        "type": "array"
+      },
+      "crossfadeDuration": {
+        "description": "Crossfade duration in seconds between files. Default: 0.0.",
+        "type": "number"
+      },
+      "outputFormat": {
+        "description": "Format of the merged output file. Options: 'MP3', 'WAV', 'FLAC'. Default: 'MP3'.",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "crossfadeDuration",
+      "outputFormat"
+    ],
+    "source_file": "merge-audio-files.py",
+    "category_path": "core_processing"
+  },
+  "normalize_volume": {
+    "tool_name": "normalize_volume",
+    "app_name": "audio_processor",
+    "module_path": "tools.audio_processor.core_processing.normalize-volume",
+    "description": "Normalize audio volume to a standard level.",
+    "args": {
+      "fileInput": {
+        "description": "Input audio file to normalize.",
+        "type": "array"
+      },
+      "targetLevel": {
+        "description": "Target dB level for normalization. Default: -3.0",
+        "type": "number"
+      },
+      "normalizationType": {
+        "description": "Type of normalization. Options: 'PEAK', 'RMS', 'LUFS'. Default: 'LUFS'",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "targetLevel",
+      "normalizationType"
+    ],
+    "source_file": "normalize-volume.py",
+    "category_path": "core_processing"
+  },
+  "trim_audio": {
+    "tool_name": "trim_audio",
+    "app_name": "audio_processor",
+    "module_path": "tools.audio_processor.core_processing.trim-audio",
+    "description": "Trim audio to extract a specific section.",
+    "args": {
+      "fileInput": {
+        "description": "Input audio file to trim.",
+        "type": "array"
+      },
+      "startTime": {
+        "description": "Start time in seconds.",
+        "type": "number"
+      },
+      "endTime": {
+        "description": "End time in seconds.",
+        "type": "number"
+      },
+      "fadeIn": {
+        "description": "Fade in duration in seconds. Default: 0.0.",
+        "type": "number"
+      },
+      "fadeOut": {
+        "description": "Fade out duration in seconds. Default: 0.0.",
+        "type": "number"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "startTime",
+      "endTime",
+      "fadeIn",
+      "fadeOut"
+    ],
+    "source_file": "trim-audio.py",
+    "category_path": "core_processing"
+  },
+  "optimize_compression": {
+    "tool_name": "optimize_compression",
+    "app_name": "audio_processor",
+    "module_path": "tools.audio_processor.core_processing.optimize-compression",
+    "description": "Optimize audio compression ratio while maintaining quality.",
+    "args": {
+      "fileInput": {
+        "description": "Input audio file to compress.",
+        "type": "array"
+      },
+      "qualityLevel": {
+        "description": "Quality level (0.0-1.0, where 1.0 is highest). Default: 0.7.",
+        "type": "number"
+      },
+      "targetSizeMB": {
+        "description": "Approximate target file size in MB. Default: 0.",
+        "type": "number"
+      },
+      "outputFormat": {
+        "description": "Format for the compressed output. Default: 'MP3'.",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "qualityLevel",
+      "targetSizeMB",
+      "outputFormat"
+    ],
+    "source_file": "optimize-compression.py",
+    "category_path": "core_processing"
+  },
+  "split_audio": {
+    "tool_name": "split_audio",
+    "app_name": "audio_processor",
+    "module_path": "tools.audio_processor.core_processing.split-audio",
+    "description": "Split an audio file into segments of a specified duration.",
+    "args": {
+      "fileInput": {
+        "description": "Input audio file to be segmented.",
+        "type": "array"
+      },
+      "segmentDuration": {
+        "description": "Duration in seconds for each segment.",
+        "type": "number"
+      },
+      "overlapDuration": {
+        "description": "Optional overlap duration in seconds between segments. Default: 0.0.",
+        "type": "number"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "segmentDuration",
+      "overlapDuration"
+    ],
+    "source_file": "split-audio.py",
+    "category_path": "core_processing"
+  },
+  "convert_audio_files": {
+    "tool_name": "convert_audio_files",
+    "app_name": "audio_processor",
+    "module_path": "tools.audio_processor.core_processing.convert-audio-files",
+    "description": "Convert audio files between different formats while preserving quality.",
+    "args": {
+      "fileInput": {
+        "description": "Input audio file to be converted.",
+        "type": "array"
+      },
+      "targetFormat": {
+        "description": "Target audio format for conversion. Options: 'MP3', 'WAV', 'FLAC'. Required.",
+        "type": "string"
+      },
+      "bitrate": {
+        "description": "Target bitrate in kbps for the converted audio. Default: 192.",
+        "type": "integer"
+      },
+      "sampleRate": {
+        "description": "Target sample rate in Hz. Default: 44100.",
+        "type": "integer"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "targetFormat",
+      "bitrate",
+      "sampleRate"
+    ],
+    "source_file": "convert-audio-files.py",
+    "category_path": "core_processing"
+  },
+  "apply_reverb": {
+    "tool_name": "apply_reverb",
+    "app_name": "audio_processor",
+    "module_path": "tools.audio_processor.effects_enhancements.apply-reverb",
+    "description": "Apply reverb effect to the audio.",
+    "args": {
+      "fileInput": {
+        "description": "Input file to be operated.",
+        "type": "array"
+      },
+      "reverbLevel": {
+        "description": "Intensity of reverb (0.0-1.0). Default: 0.5.",
+        "type": "number"
+      },
+      "outputFormat": {
+        "description": "Optional output format after applying reverb. Options: 'MP3', 'WAV', 'FLAC'. Default: 'WAV'.",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "reverbLevel",
+      "outputFormat"
+    ],
+    "source_file": "apply-reverb.py",
+    "category_path": "effects_enhancements"
+  },
+  "denoise_audio": {
+    "tool_name": "denoise_audio",
+    "app_name": "audio_processor",
+    "module_path": "tools.audio_processor.effects_enhancements.denoise-audio",
+    "description": "Reduce noise and enhance audio quality.",
+    "args": {
+      "fileInput": {
+        "description": "Input audio file to be denoised.",
+        "type": "array"
+      },
+      "noiseReductionLevel": {
+        "description": "Strength of noise reduction (0.0-1.0). Default: 0.5",
+        "type": "number"
+      },
+      "preserveVoice": {
+        "description": "Preserve voice frequencies during denoise. Default: true",
+        "type": "boolean"
+      },
+      "outputFormat": {
+        "description": "Optional output audio format. Options: 'MP3', 'WAV', 'FLAC'. Default: 'WAV'",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "noiseReductionLevel",
+      "preserveVoice",
+      "outputFormat"
+    ],
+    "source_file": "denoise-audio.py",
+    "category_path": "effects_enhancements"
+  },
+  "change_tempo": {
+    "tool_name": "change_tempo",
+    "app_name": "audio_processor",
+    "module_path": "tools.audio_processor.effects_enhancements.change-tempo",
+    "description": "Change the tempo of the audio without altering the pitch.",
+    "args": {
+      "fileInput": {
+        "description": "Input audio file for tempo adjustment.",
+        "type": "array"
+      },
+      "tempoFactor": {
+        "description": "Factor to adjust tempo (e.g., 1.2 for 20% faster).",
+        "type": "number"
+      },
+      "outputFormat": {
+        "description": "Optional output format after tempo change. Options: 'MP3', 'WAV', 'FLAC'. Default: 'WAV'.",
+        "type": "string",
+        "default": "WAV"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "tempoFactor"
+    ],
+    "source_file": "change-tempo.py",
+    "category_path": "effects_enhancements"
+  },
+  "shift_pitch": {
+    "tool_name": "shift_pitch",
+    "app_name": "audio_processor",
+    "module_path": "tools.audio_processor.effects_enhancements.shift-pitch",
+    "description": "Adjust the pitch of the audio file.",
+    "args": {
+      "fileInput": {
+        "description": "Input audio file for pitch shifting.",
+        "type": "array"
+      },
+      "semitones": {
+        "description": "Number of semitones to shift (positive for higher pitch, negative for lower).",
+        "type": "number"
+      },
+      "outputFormat": {
+        "description": "Optional output format after pitch shifting. Default: 'WAV'. Options: 'MP3', 'WAV', 'FLAC'.",
+        "type": "string",
+        "default": "WAV"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "semitones"
+    ],
+    "source_file": "shift-pitch.py",
+    "category_path": "effects_enhancements"
+  },
+  "apply_equalizer": {
+    "tool_name": "apply_equalizer",
+    "app_name": "audio_processor",
+    "module_path": "tools.audio_processor.effects_enhancements.apply-equalizer",
+    "description": "Adjust frequency bands to equalize the audio.",
+    "args": {
+      "fileInput": {
+        "description": "Input audio file for equalization.",
+        "type": "array"
+      },
+      "lowGain": {
+        "description": "Gain adjustment for low frequencies (in dB). Default: 0.0.",
+        "type": "number"
+      },
+      "midGain": {
+        "description": "Gain adjustment for mid frequencies (in dB). Default: 0.0.",
+        "type": "number"
+      },
+      "highGain": {
+        "description": "Gain adjustment for high frequencies (in dB). Default: 0.0.",
+        "type": "number"
+      },
+      "outputFormat": {
+        "description": "Optional output format after equalization. Options: 'MP3', 'WAV', 'FLAC'. Default: 'WAV'.",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "lowGain",
+      "midGain",
+      "highGain",
+      "outputFormat"
+    ],
+    "source_file": "apply-equalizer.py",
+    "category_path": "effects_enhancements"
+  },
+  "apply_fade": {
+    "tool_name": "apply_fade",
+    "app_name": "audio_processor",
+    "module_path": "tools.audio_processor.effects_enhancements.apply-fade",
+    "description": "Apply fade in and fade out effects to the audio.",
+    "args": {
+      "fileInput": {
+        "description": "Input audio file for fade effects.",
+        "type": "array"
+      },
+      "fadeInDuration": {
+        "description": "Fade in duration in seconds. Default: 0.0.",
+        "type": "number"
+      },
+      "fadeOutDuration": {
+        "description": "Fade out duration in seconds. Default: 0.0.",
+        "type": "number"
+      },
+      "outputFormat": {
+        "description": "Optional output format after fade effects. Options: 'MP3', 'WAV', 'FLAC'. Default: 'WAV'.",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "fadeInDuration",
+      "fadeOutDuration",
+      "outputFormat"
+    ],
+    "source_file": "apply-fade.py",
+    "category_path": "effects_enhancements"
+  },
+  "remove_silence": {
+    "tool_name": "remove_silence",
+    "app_name": "audio_processor",
+    "module_path": "tools.audio_processor.effects_enhancements.remove-silence",
+    "description": "Remove silent segments from an audio file.",
+    "args": {
+      "fileInput": {
+        "description": "Input audio file for silence removal.",
+        "type": "array"
+      },
+      "silenceThreshold": {
+        "description": "Volume threshold in dB for silence. Default: -40.0",
+        "type": "number"
+      },
+      "minSilenceDuration": {
+        "description": "Minimum duration in seconds to treat as silence. Default: 0.5",
+        "type": "number"
+      },
+      "outputFormat": {
+        "description": "Optional output format after silence removal. Options: 'MP3', 'WAV', 'FLAC'. Default: 'WAV'",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "silenceThreshold",
+      "minSilenceDuration",
+      "outputFormat"
+    ],
+    "source_file": "remove-silence.py",
+    "category_path": "effects_enhancements"
+  },
+  "merge_multiple_images": {
+    "tool_name": "merge_multiple_images",
+    "app_name": "image_processor",
+    "module_path": "tools.image_processor.composite_transforms.merge-multiple-images",
+    "description": "Merges multiple images using specified composition techniques.",
+    "args": {
+      "images": {
+        "description": "Collection of images for merging. Minimum: 2, Maximum: 10.",
+        "type": "array"
+      },
+      "mergeMode": {
+        "description": "Image merging configuration. Options: 'HORIZONTAL', 'VERTICAL', 'GRID', 'STACK'. Default: 'HORIZONTAL'.",
+        "type": "string",
+        "default": "HORIZONTAL"
+      },
+      "spacing": {
+        "description": "Interval between merged images. Minimum: 0, Maximum: 100. Default: 0.",
+        "type": "integer",
+        "default": 0
+      }
+    },
+    "required_args": [
+      "images"
+    ],
+    "source_file": "merge-multiple-images.py",
+    "category_path": "composite_transforms"
+  },
+  "apply_overlay": {
+    "tool_name": "apply_overlay",
+    "app_name": "image_processor",
+    "module_path": "tools.image_processor.composite_transforms.apply-overlay",
+    "description": "Applies a watermark or overlay to a background image.",
+    "args": {
+      "baseImage": {
+        "description": "Background image for overlay.",
+        "type": "array"
+      },
+      "overlayImage": {
+        "description": "Watermark or overlay image.",
+        "type": "array"
+      },
+      "position": {
+        "description": "Predefined overlay positioning. Options: 'TOP_LEFT', 'TOP_RIGHT', 'BOTTOM_LEFT', 'BOTTOM_RIGHT', 'CENTER', 'CUSTOM'. Default: 'CENTER'.",
+        "type": "string"
+      },
+      "customX": {
+        "description": "Custom X coordinate for overlay positioning.",
+        "type": "number"
+      },
+      "customY": {
+        "description": "Custom Y coordinate for overlay positioning.",
+        "type": "number"
+      }
+    },
+    "required_args": [
+      "baseImage",
+      "overlayImage",
+      "position",
+      "customX",
+      "customY"
+    ],
+    "source_file": "apply-overlay.py",
+    "category_path": "composite_transforms"
+  },
+  "blend_images": {
+    "tool_name": "blend_images",
+    "app_name": "image_processor",
+    "module_path": "tools.image_processor.composite_transforms.blend-images",
+    "description": "Blend two images using advanced techniques and specified parameters.",
+    "args": {
+      "baseImage": {
+        "description": "Primary image for blending process, provided as a filename.",
+        "type": "array"
+      },
+      "overlayImage": {
+        "description": "Secondary image to blend with base, provided as a filename.",
+        "type": "array"
+      },
+      "blendMode": {
+        "description": "Image blending algorithm selection. Options: NORMAL, MULTIPLY, SCREEN, OVERLAY, DARKEN, LIGHTEN, COLOR_DODGE, COLOR_BURN, HARD_LIGHT, SOFT_LIGHT, DIFFERENCE, EXCLUSION. Default: 'NORMAL'.",
+        "type": "string"
+      },
+      "opacity": {
+        "description": "Overlay image transparency level, ranging from 0 to 1. Default: 0.5.",
+        "type": "number"
+      }
+    },
+    "required_args": [
+      "baseImage",
+      "overlayImage",
+      "blendMode",
+      "opacity"
+    ],
+    "source_file": "blend-images.py",
+    "category_path": "composite_transforms"
+  },
+  "extract_color_channels": {
+    "tool_name": "extract_color_channels",
+    "app_name": "image_processor",
+    "module_path": "tools.image_processor.composite_transforms.extract-color-channels",
+    "description": "Extracts detailed color channels from the provided image file(s).",
+    "args": {
+      "fileInput": {
+        "description": "Source image for channel decomposition, provided as filenames.",
+        "type": "array"
+      },
+      "channelMode": {
+        "description": "Channel separation methodology. Options: 'RGB', 'RGBA', 'HSV', 'CMYK'. Default: 'RGB'.",
+        "type": "string",
+        "default": "RGB"
+      }
+    },
+    "required_args": [
+      "fileInput"
+    ],
+    "source_file": "extract-color-channels.py",
+    "category_path": "composite_transforms"
+  },
+  "mirror_image": {
+    "tool_name": "mirror_image",
+    "app_name": "image_processor",
+    "module_path": "tools.image_processor.geometric_transforms.mirror-image",
+    "description": "Mirrors and reflects the input image based on the specified axis.",
+    "args": {
+      "fileInput": {
+        "description": "Input image file to be mirrored. Required.",
+        "type": "array"
+      },
+      "mirrorAxis": {
+        "description": "Axis of mirroring. Options: 'VERTICAL', 'HORIZONTAL', 'DIAGONAL_TOP_LEFT', 'DIAGONAL_TOP_RIGHT'. Required.",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "mirrorAxis"
+    ],
+    "source_file": "mirror-image.py",
+    "category_path": "geometric_transforms"
+  },
+  "apply_skew": {
+    "tool_name": "apply_skew",
+    "app_name": "image_processor",
+    "module_path": "tools.image_processor.geometric_transforms.apply-skew",
+    "description": "Applies a skew/shear transformation to the input image.",
+    "args": {
+      "fileInput": {
+        "description": "Input image file to be skewed.",
+        "type": "array"
+      },
+      "xShear": {
+        "description": "Horizontal shear factor. Default: 0. Range: -2 to 2.",
+        "type": "number"
+      },
+      "yShear": {
+        "description": "Vertical shear factor. Default: 0. Range: -2 to 2.",
+        "type": "number"
+      },
+      "interpolationMethod": {
+        "description": "Interpolation method for transformation. Default: 'BILINEAR'. Options: 'NEAREST', 'BILINEAR', 'BICUBIC'.",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "xShear",
+      "yShear",
+      "interpolationMethod"
+    ],
+    "source_file": "apply-skew.py",
+    "category_path": "geometric_transforms"
+  },
+  "apply_distortion": {
+    "tool_name": "apply_distortion",
+    "app_name": "image_processor",
+    "module_path": "tools.image_processor.geometric_transforms.apply-distortion",
+    "description": "Apply complex image distortion to the provided image file.",
+    "args": {
+      "fileInput": {
+        "description": "Input image for distortion. Required. Filenames only.",
+        "type": "array"
+      },
+      "distortionType": {
+        "description": "Type of image distortion. Required. Options: WAVE, RIPPLE, SPHERIZE, PINCH, TWIRL.",
+        "type": "string"
+      },
+      "intensity": {
+        "description": "Distortion intensity. Optional. Range: 0 to 1. Default: 0.5.",
+        "type": "number"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "distortionType",
+      "intensity"
+    ],
+    "source_file": "apply-distortion.py",
+    "category_path": "geometric_transforms"
+  },
+  "apply_copyright_protection": {
+    "tool_name": "apply_copyright_protection",
+    "app_name": "image_processor",
+    "module_path": "tools.image_processor.metadata_transforms.apply-copyright-protection",
+    "description": "Advanced copyright protection for images.",
+    "args": {
+      "fileInput": {
+        "description": "Input file to be operated.",
+        "type": "array"
+      },
+      "protectionLevel": {
+        "description": "Copyright protection intensity. Options: LIGHT, MODERATE, AGGRESSIVE. Default: 'MODERATE'.",
+        "type": "string"
+      },
+      "protectionMethodsList": {
+        "description": "Comma-separated list of protection techniques (e.g., VISIBLE_WATERMARK, INVISIBLE_WATERMARK, DIGITAL_SIGNATURE, METADATA_TRACKING, PIXEL_NOISE).",
+        "type": "string"
+      },
+      "useVisibleWatermark": {
+        "description": "Apply visible watermark protection. Default: false.",
+        "type": "boolean",
+        "default": false
+      },
+      "useInvisibleWatermark": {
+        "description": "Apply invisible watermark protection. Default: false.",
+        "type": "boolean",
+        "default": false
+      },
+      "useDigitalSignature": {
+        "description": "Apply digital signature protection. Default: false.",
+        "type": "boolean",
+        "default": false
+      },
+      "useMetadataTracking": {
+        "description": "Apply metadata tracking protection. Default: false.",
+        "type": "boolean",
+        "default": false
+      },
+      "usePixelNoise": {
+        "description": "Apply pixel noise protection. Default: false.",
+        "type": "boolean",
+        "default": false
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "protectionLevel",
+      "protectionMethodsList"
+    ],
+    "source_file": "apply-copyright-protection.py",
+    "category_path": "metadata_transforms"
+  },
+  "add_watermark": {
+    "tool_name": "add_watermark",
+    "app_name": "image_processor",
+    "module_path": "tools.image_processor.metadata_transforms.add-watermark",
+    "description": "Adds a digital watermark to an image.",
+    "args": {
+      "fileInput": {
+        "description": "Input file to be operated.",
+        "type": "array"
+      },
+      "watermarkType": {
+        "description": "Type of watermark. Options: TEXT, IMAGE, COPYRIGHT, DIGITAL_SIGNATURE.",
+        "type": "string"
+      },
+      "watermarkText": {
+        "description": "Text to use in the watermark.",
+        "type": "string"
+      },
+      "fontFamily": {
+        "description": "Font family for text watermark. Default: 'Arial'.",
+        "type": "string"
+      },
+      "fontSize": {
+        "description": "Font size for text watermark. Default: 36.",
+        "type": "integer"
+      },
+      "watermarkColor": {
+        "description": "Color for the watermark (hex format). Default: '#FFFFFF'.",
+        "type": "string"
+      },
+      "opacity": {
+        "description": "Opacity level for watermark (0.0-1.0). Default: 0.7.",
+        "type": "number"
+      },
+      "placement": {
+        "description": "Watermark positioning. Options: TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT, CENTER. Default: 'BOTTOM_RIGHT'.",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "watermarkType",
+      "watermarkText",
+      "fontFamily",
+      "fontSize",
+      "watermarkColor",
+      "opacity",
+      "placement"
+    ],
+    "source_file": "add-watermark.py",
+    "category_path": "metadata_transforms"
+  },
+  "extract_exif_data": {
+    "tool_name": "extract_exif_data",
+    "app_name": "image_processor",
+    "module_path": "tools.image_processor.metadata_transforms.extract-exif-data",
+    "description": "Extracts detailed EXIF metadata from the provided image files.",
+    "args": {
+      "fileInput": {
+        "description": "Input image for EXIF metadata extraction, specified as filenames.",
+        "type": "array"
+      },
+      "detailLevel": {
+        "description": "Depth of metadata extraction. Options: 'BASIC', 'STANDARD', 'COMPREHENSIVE'. Default: 'STANDARD'.",
+        "type": "string",
+        "default": "STANDARD"
+      }
+    },
+    "required_args": [
+      "fileInput"
+    ],
+    "source_file": "extract-exif-data.py",
+    "category_path": "metadata_transforms"
+  },
+  "update_exif_data": {
+    "tool_name": "update_exif_data",
+    "app_name": "image_processor",
+    "module_path": "tools.image_processor.metadata_transforms.update-exif-data",
+    "description": "Modify or add EXIF metadata to an image.",
+    "args": {
+      "fileInput": {
+        "description": "Input image to modify metadata, specified as filenames.",
+        "type": "array"
+      },
+      "artist": {
+        "description": "Artist name to add to EXIF metadata. Default: None.",
+        "type": ""
+      },
+      "copyright": {
+        "description": "Copyright information to add to EXIF metadata. Default: None.",
+        "type": ""
+      },
+      "dateTime": {
+        "description": "Date and time to add to EXIF metadata (format: YYYY:MM:DD HH:MM:SS). Default: None.",
+        "type": ""
+      },
+      "imageDescription": {
+        "description": "Image description to add to EXIF metadata. Default: None.",
+        "type": ""
+      },
+      "gpsLatitude": {
+        "description": "GPS latitude coordinates. Default: None.",
+        "type": ""
+      },
+      "gpsLongitude": {
+        "description": "GPS longitude coordinates. Default: None.",
+        "type": ""
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "artist",
+      "copyright",
+      "dateTime",
+      "imageDescription",
+      "gpsLatitude",
+      "gpsLongitude"
+    ],
+    "source_file": "update-exif-data.py",
+    "category_path": "metadata_transforms"
+  },
+  "convert_image_format": {
+    "tool_name": "convert_image_format",
+    "app_name": "image_processor",
+    "module_path": "tools.image_processor.metadata_transforms.convert-image-format",
+    "description": "Convert image format with metadata preservation.",
+    "args": {
+      "fileInput": {
+        "description": "Input image to convert, specified as filenames.",
+        "type": "array"
+      },
+      "targetFormat": {
+        "description": "Target image format. Options: 'JPEG', 'PNG', 'WEBP', 'TIFF', 'BMP', 'AVIF'. Required.",
+        "type": "string"
+      },
+      "metadataHandling": {
+        "description": "How to handle metadata during conversion. Options: 'PRESERVE', 'STRIP', 'MINIMAL'. Default: 'PRESERVE'.",
+        "type": "string",
+        "default": "PRESERVE"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "targetFormat"
+    ],
+    "source_file": "convert-image-format.py",
+    "category_path": "metadata_transforms"
+  },
+  "crop_circular": {
+    "tool_name": "crop_circular",
+    "app_name": "image_processor",
+    "module_path": "tools.image_processor.basic_transforms.crop-circular",
+    "description": "Perform circular or elliptical cropping on an image.",
+    "args": {
+      "fileInput": {
+        "description": "Input image file for circular crop. Required.",
+        "type": "array"
+      },
+      "diameter": {
+        "description": "Diameter of circular crop. Required. Minimum: 1.",
+        "type": "integer"
+      },
+      "cropPosition": {
+        "description": "Position of circular crop. Default: 'CENTER'. Options: 'CENTER', 'TOP', 'BOTTOM', 'LEFT', 'RIGHT'.",
+        "type": "string"
+      },
+      "backgroundColor": {
+        "description": "Background color for circular crop. Default: 'transparent'.",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "diameter",
+      "cropPosition",
+      "backgroundColor"
+    ],
+    "source_file": "crop-circular.py",
+    "category_path": "basic_transforms"
+  },
+  "resize_proportionally": {
+    "tool_name": "resize_proportionally",
+    "app_name": "image_processor",
+    "module_path": "tools.image_processor.basic_transforms.resize-proportionally",
+    "description": "Resize image while maintaining proportional scaling.",
+    "args": {
+      "fileInput": {
+        "description": "Input image file to be resized proportionally.",
+        "type": "array"
+      },
+      "width": {
+        "description": "Target width in pixels for proportional resize.",
+        "type": "integer"
+      },
+      "height": {
+        "description": "Target height in pixels for proportional resize.",
+        "type": "integer"
+      },
+      "resizeMode": {
+        "description": "Resize algorithm to apply during image scaling. Options: 'SCALE', 'CROP', 'FILL', 'LETTERBOX', 'STRETCH', 'SMART_RESIZE'. Default: 'SCALE'.",
+        "type": "string"
+      },
+      "preserveAspectRatio": {
+        "description": "Option to maintain original image aspect ratio during resize. Default: true.",
+        "type": "boolean"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "width",
+      "height",
+      "resizeMode",
+      "preserveAspectRatio"
+    ],
+    "source_file": "resize-proportionally.py",
+    "category_path": "basic_transforms"
+  },
+  "apply_perspective_transform": {
+    "tool_name": "apply_perspective_transform",
+    "app_name": "image_processor",
+    "module_path": "tools.image_processor.basic_transforms.apply-perspective-transform",
+    "description": "Applies an advanced perspective transformation to the input image.",
+    "args": {
+      "fileInput": {
+        "description": "Input image file for perspective transformation. Required.",
+        "type": "array"
+      },
+      "top_left_x": {
+        "description": "Top-left corner x coordinate. Required.",
+        "type": "number"
+      },
+      "top_left_y": {
+        "description": "Top-left corner y coordinate. Required.",
+        "type": "number"
+      },
+      "top_right_x": {
+        "description": "Top-right corner x coordinate. Required.",
+        "type": "number"
+      },
+      "top_right_y": {
+        "description": "Top-right corner y coordinate. Required.",
+        "type": "number"
+      },
+      "bottom_right_x": {
+        "description": "Bottom-right corner x coordinate. Required.",
+        "type": "number"
+      },
+      "bottom_right_y": {
+        "description": "Bottom-right corner y coordinate. Required.",
+        "type": "number"
+      },
+      "bottom_left_x": {
+        "description": "Bottom-left corner x coordinate. Required.",
+        "type": "number"
+      },
+      "bottom_left_y": {
+        "description": "Bottom-left corner y coordinate. Required.",
+        "type": "number"
+      },
+      "outputWidth": {
+        "description": "Output image width. Optional. Minimum: 1.",
+        "type": "integer"
+      },
+      "outputHeight": {
+        "description": "Output image height. Optional. Minimum: 1.",
+        "type": "integer"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "top_left_x",
+      "top_left_y",
+      "top_right_x",
+      "top_right_y",
+      "bottom_right_x",
+      "bottom_right_y",
+      "bottom_left_x",
+      "bottom_left_y",
+      "outputWidth",
+      "outputHeight"
+    ],
+    "source_file": "apply-perspective-transform.py",
+    "category_path": "basic_transforms"
+  },
+  "rotate_standard": {
+    "tool_name": "rotate_standard",
+    "app_name": "image_processor",
+    "module_path": "tools.image_processor.basic_transforms.rotate-standard",
+    "description": "Standard image rotation.",
+    "args": {
+      "fileInput": {
+        "description": "Input image file to be rotated.",
+        "type": "array"
+      },
+      "angle": {
+        "description": "Rotation angle in degrees. Must be between -360 and 360.",
+        "type": "number"
+      },
+      "backgroundColor": {
+        "description": "Background color for rotated areas. Default: 'transparent'.",
+        "type": "string",
+        "default": "transparent"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "angle"
+    ],
+    "source_file": "rotate-standard.py",
+    "category_path": "basic_transforms"
+  },
+  "resize_by_percentage": {
+    "tool_name": "resize_by_percentage",
+    "app_name": "image_processor",
+    "module_path": "tools.image_processor.basic_transforms.resize-by-percentage",
+    "description": "Resize an image by a specified percentage scaling.",
+    "args": {
+      "fileInput": {
+        "description": "Input image file to be percentage resized. Required.",
+        "type": "array"
+      },
+      "percentage": {
+        "description": "Percentage scale factor (between 10 and 500). Required. Minimum: 10, Maximum: 500.",
+        "type": "number"
+      },
+      "resizeMode": {
+        "description": "Resize scaling strategy. Options: 'SCALE', 'CROP', 'SMART_RESIZE'. Default: 'SCALE'.",
+        "type": "string",
+        "default": "SCALE"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "percentage"
+    ],
+    "source_file": "resize-by-percentage.py",
+    "category_path": "basic_transforms"
+  },
+  "crop_rectangular": {
+    "tool_name": "crop_rectangular",
+    "app_name": "image_processor",
+    "module_path": "tools.image_processor.basic_transforms.crop-rectangular",
+    "description": "Standard rectangular image cropping.",
+    "args": {
+      "fileInput": {
+        "description": "Input image file to be cropped.",
+        "type": "array"
+      },
+      "x": {
+        "description": "X-coordinate of the crop start point. Must be 0 or greater.",
+        "type": "integer"
+      },
+      "y": {
+        "description": "Y-coordinate of the crop start point. Must be 0 or greater.",
+        "type": "integer"
+      },
+      "width": {
+        "description": "Width of the crop area. Must be at least 1.",
+        "type": "integer"
+      },
+      "height": {
+        "description": "Height of the crop area. Must be at least 1.",
+        "type": "integer"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "x",
+      "y",
+      "width",
+      "height"
+    ],
+    "source_file": "crop-rectangular.py",
+    "category_path": "basic_transforms"
+  },
+  "crop_to_aspect_ratio": {
+    "tool_name": "crop_to_aspect_ratio",
+    "app_name": "image_processor",
+    "module_path": "tools.image_processor.basic_transforms.crop-to-aspect-ratio",
+    "description": "Crop an image to a specific aspect ratio.",
+    "args": {
+      "fileInput": {
+        "description": "Input image file to be cropped.",
+        "type": "array"
+      },
+      "aspectRatio": {
+        "description": "Desired aspect ratio. Options: '1:1', '4:3', '16:9', '3:2', '2:3', '9:16'. Required.",
+        "type": "string"
+      },
+      "cropPosition": {
+        "description": "Position of crop area. Options: 'CENTER', 'TOP', 'BOTTOM', 'LEFT', 'RIGHT', 'TOP_LEFT', 'TOP_RIGHT', 'BOTTOM_LEFT', 'BOTTOM_RIGHT'. Default: 'CENTER'.",
+        "type": "string",
+        "default": "CENTER"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "aspectRatio"
+    ],
+    "source_file": "crop-to-aspect-ratio.py",
+    "category_path": "basic_transforms"
+  },
+  "apply_preset_rotation": {
+    "tool_name": "apply_preset_rotation",
+    "app_name": "image_processor",
+    "module_path": "tools.image_processor.basic_transforms.apply-preset-rotation",
+    "description": "Applies preset angle rotations to the provided image file.",
+    "args": {
+      "fileInput": {
+        "description": "Input image file for preset rotation. Required.",
+        "type": "array"
+      },
+      "rotation": {
+        "description": "Preset rotation direction. Must be one of: '90_CLOCKWISE', '90_COUNTERCLOCKWISE', '180_DEGREES', 'FLIP_HORIZONTAL', 'FLIP_VERTICAL'. Required.",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "rotation"
+    ],
+    "source_file": "apply-preset-rotation.py",
+    "category_path": "basic_transforms"
+  },
+  "resize_to_exact_dimensions": {
+    "tool_name": "resize_to_exact_dimensions",
+    "app_name": "image_processor",
+    "module_path": "tools.image_processor.basic_transforms.resize-to-exact-dimensions",
+    "description": "Resize an image to exact pixel dimensions.",
+    "args": {
+      "fileInput": {
+        "description": "Input image file for exact resize. Required.",
+        "type": "array"
+      },
+      "width": {
+        "description": "Exact target width in pixels. Required.",
+        "type": "integer"
+      },
+      "height": {
+        "description": "Exact target height in pixels. Required.",
+        "type": "integer"
+      },
+      "fitMode": {
+        "description": "Strategy for fitting image to exact dimensions. Options: 'STRETCH', 'CROP_CENTER', 'CROP_TOP_LEFT', 'CROP_BOTTOM_RIGHT', 'LETTERBOX'. Default: 'STRETCH'.",
+        "type": "string",
+        "default": "STRETCH"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "width",
+      "height"
+    ],
+    "source_file": "resize-to-exact-dimensions.py",
+    "category_path": "basic_transforms"
+  },
+  "rotate_precisely": {
+    "tool_name": "rotate_precisely",
+    "app_name": "image_processor",
+    "module_path": "tools.image_processor.basic_transforms.rotate-precisely",
+    "description": "Precise image rotation with advanced interpolation.",
+    "args": {
+      "fileInput": {
+        "description": "Input image file for precise rotation. Required.",
+        "type": "array"
+      },
+      "angle": {
+        "description": "Rotation angle in degrees. Required. Range: -360 to 360.",
+        "type": "number"
+      },
+      "interpolationMethod": {
+        "description": "Interpolation method for rotation. Options: 'NEAREST', 'BILINEAR', 'BICUBIC', 'LANCZOS'. Default: 'BICUBIC'.",
+        "type": "string",
+        "default": "BICUBIC"
+      },
+      "expandImage": {
+        "description": "Expand image to fit rotated content. Default: false.",
+        "type": "boolean",
+        "default": false
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "angle"
+    ],
+    "source_file": "rotate-precisely.py",
+    "category_path": "basic_transforms"
+  },
+  "apply_artistic_filter": {
+    "tool_name": "apply_artistic_filter",
+    "app_name": "image_processor",
+    "module_path": "tools.image_processor.filter_transforms.apply-artistic-filter",
+    "description": "Apply artistic and creative filter effects to an input image.",
+    "args": {
+      "fileInput": {
+        "description": "Input image for artistic filter, specified as filenames.",
+        "type": "array"
+      },
+      "filterType": {
+        "description": "Artistic filter style. Options: 'WATERCOLOR', 'PENCIL_SKETCH', 'COMIC_BOOK', 'MOSAIC', 'POINTILLISM', 'CUBIST', 'GLITCH'. Required.",
+        "type": "string"
+      },
+      "detailLevel": {
+        "description": "Artistic effect detail level. Options: 'LOW', 'MEDIUM', 'HIGH'. Default: 'MEDIUM'.",
+        "type": "string",
+        "default": "MEDIUM"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "filterType"
+    ],
+    "source_file": "apply-artistic-filter.py",
+    "category_path": "filter_transforms"
+  },
+  "add_noise_effect": {
+    "tool_name": "add_noise_effect",
+    "app_name": "image_processor",
+    "module_path": "tools.image_processor.filter_transforms.add-noise-effect",
+    "description": "Apply noise and grain effect filters to the input image.",
+    "args": {
+      "fileInput": {
+        "description": "Input image for noise application, specified as filenames.",
+        "type": "array"
+      },
+      "noiseType": {
+        "description": "Type of noise effect. Options: 'GAUSSIAN', 'SALT_PEPPER', 'FILM_GRAIN', 'DIGITAL_NOISE', 'MONOCHROME_GRAIN'. Default: 'GAUSSIAN'.",
+        "type": "string",
+        "default": "GAUSSIAN"
+      },
+      "noiseIntensity": {
+        "description": "Noise effect strength, ranging from 0 to 1. Default: 0.3.",
+        "type": "number",
+        "default": 0.3
+      }
+    },
+    "required_args": [
+      "fileInput"
+    ],
+    "source_file": "add-noise-effect.py",
+    "category_path": "filter_transforms"
+  },
+  "detect_edges": {
+    "tool_name": "detect_edges",
+    "app_name": "image_processor",
+    "module_path": "tools.image_processor.filter_transforms.detect-edges",
+    "description": "Advanced edge detection and tracing.",
+    "args": {
+      "fileInput": {
+        "description": "Input image for edge detection, specified as filenames.",
+        "type": "array"
+      },
+      "edgeAlgorithm": {
+        "description": "Edge detection method. Options: 'SOBEL', 'CANNY', 'LAPLACIAN', 'PREWITT', 'ROBERTS'. Default: 'CANNY'.",
+        "type": "string",
+        "default": "CANNY"
+      },
+      "edgeColor": {
+        "description": "Color of detected edges in hex format. Must match pattern: ^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$. Default: '#000000'.",
+        "type": "string",
+        "default": "#000000"
+      }
+    },
+    "required_args": [
+      "fileInput"
+    ],
+    "source_file": "detect-edges.py",
+    "category_path": "filter_transforms"
+  },
+  "apply_convolution": {
+    "tool_name": "apply_convolution",
+    "app_name": "image_processor",
+    "module_path": "tools.image_processor.filter_transforms.apply-convolution",
+    "description": "Applies advanced image convolution filters to the provided input image.",
+    "args": {
+      "fileInput": {
+        "description": "Input image for convolution, specified as filenames.",
+        "type": "array"
+      },
+      "kernelType": {
+        "description": "Convolution kernel type. Options: 'SHARPEN', 'BLUR', 'EDGE_ENHANCE', 'EMBOSS', 'GAUSSIAN_BLUR', 'MOTION_BLUR'. Required.",
+        "type": "string"
+      },
+      "kernelSize": {
+        "description": "Size of convolution kernel. Options: 3, 5, 7. Default: 3.",
+        "type": "integer"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "kernelType",
+      "kernelSize"
+    ],
+    "source_file": "apply-convolution.py",
+    "category_path": "filter_transforms"
+  },
+  "apply_classic_filter": {
+    "tool_name": "apply_classic_filter",
+    "app_name": "image_processor",
+    "module_path": "tools.image_processor.filter_transforms.apply-classic-filter",
+    "description": "Apply classic photographic filter effects to the input image.",
+    "args": {
+      "fileInput": {
+        "description": "Input image for filter application, specified as filenames.",
+        "type": "array"
+      },
+      "filterType": {
+        "description": "Classic filter style. Options: SEPIA, NOIR, VINTAGE, POLAROID, AGED_FILM, SOFT_FOCUS, CROSS_PROCESS.",
+        "type": "string"
+      },
+      "intensity": {
+        "description": "Filter effect strength, ranging from 0 to 1. Default: 0.7.",
+        "type": "number"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "filterType",
+      "intensity"
+    ],
+    "source_file": "apply-classic-filter.py",
+    "category_path": "filter_transforms"
+  },
+  "adjust_brightness": {
+    "tool_name": "adjust_brightness",
+    "app_name": "image_processor",
+    "module_path": "tools.image_processor.color_transforms.adjust-brightness",
+    "description": "Adjusts the brightness of the provided image(s) based on the specified brightness level.",
+    "args": {
+      "fileInput": {
+        "description": "Input image for brightness modification, specified as filenames.",
+        "type": "array"
+      },
+      "brightnessLevel": {
+        "description": "Brightness scaling factor, must be between 0 and 2. Default: 1.",
+        "type": "number"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "brightnessLevel"
+    ],
+    "source_file": "adjust-brightness.py",
+    "category_path": "color_transforms"
+  },
+  "apply_color_tint": {
+    "tool_name": "apply_color_tint",
+    "app_name": "image_processor",
+    "module_path": "tools.image_processor.color_transforms.apply-color-tint",
+    "description": "Applies an artistic color tint to the provided image.",
+    "args": {
+      "fileInput": {
+        "description": "Input image for color tinting, specified as filenames.",
+        "type": "array"
+      },
+      "tintColor": {
+        "description": "Hexadecimal color code for tinting, must match the pattern ^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$.",
+        "type": "string"
+      },
+      "intensity": {
+        "description": "Tinting color intensity, must be between 0 and 1. Default: 0.5.",
+        "type": "number"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "tintColor",
+      "intensity"
+    ],
+    "source_file": "apply-color-tint.py",
+    "category_path": "color_transforms"
+  },
+  "rotate_hue": {
+    "tool_name": "rotate_hue",
+    "app_name": "image_processor",
+    "module_path": "tools.image_processor.color_transforms.rotate-hue",
+    "description": "Rotate the hue of the input image by a specified angle.",
+    "args": {
+      "fileInput": {
+        "description": "Input image for hue transformation, specified as filenames.",
+        "type": "array"
+      },
+      "hueAngle": {
+        "description": "Color hue rotation angle, must be between 0 and 360.",
+        "type": "number"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "hueAngle"
+    ],
+    "source_file": "rotate-hue.py",
+    "category_path": "color_transforms"
+  },
+  "adjust_temperature": {
+    "tool_name": "adjust_temperature",
+    "app_name": "image_processor",
+    "module_path": "tools.image_processor.color_transforms.adjust-temperature",
+    "description": "Adjusts the color temperature of the input image.",
+    "args": {
+      "fileInput": {
+        "description": "Input file to be operated.",
+        "type": "array"
+      },
+      "temperatureLevel": {
+        "description": "Thermal color balance shift. Range: -1 to 1. Default: 0.",
+        "type": "number"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "temperatureLevel"
+    ],
+    "source_file": "adjust-temperature.py",
+    "category_path": "color_transforms"
+  },
+  "enhance_contrast": {
+    "tool_name": "enhance_contrast",
+    "app_name": "image_processor",
+    "module_path": "tools.image_processor.color_transforms.enhance-contrast",
+    "description": "Enhance the contrast of the provided image(s) using a specified contrast level.",
+    "args": {
+      "fileInput": {
+        "description": "Input image for contrast adjustment, specified as filenames.",
+        "type": "array"
+      },
+      "contrastLevel": {
+        "description": "Contrast modification factor, must be between 0 and 2. Default: 1.",
+        "type": "number"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "contrastLevel"
+    ],
+    "source_file": "enhance-contrast.py",
+    "category_path": "color_transforms"
+  },
+  "invert_colors": {
+    "tool_name": "invert_colors",
+    "app_name": "image_processor",
+    "module_path": "tools.image_processor.color_transforms.invert-colors",
+    "description": "Inverts the colors of the provided image using the specified channel mode.",
+    "args": {
+      "fileInput": {
+        "description": "Input image for color inversion, specified as filenames.",
+        "type": "array"
+      },
+      "channelMode": {
+        "description": "Color channel inversion strategy. Options: 'RGB', 'GRAYSCALE', 'INDIVIDUAL_CHANNELS'. Default: 'RGB'.",
+        "type": "string",
+        "default": "RGB"
+      }
+    },
+    "required_args": [
+      "fileInput"
+    ],
+    "source_file": "invert-colors.py",
+    "category_path": "color_transforms"
+  },
+  "adjust_saturation": {
+    "tool_name": "adjust_saturation",
+    "app_name": "image_processor",
+    "module_path": "tools.image_processor.color_transforms.adjust-saturation",
+    "description": "Adjusts the saturation of the provided image(s).",
+    "args": {
+      "fileInput": {
+        "description": "Input image for saturation transformation, specified as filenames.",
+        "type": "array"
+      },
+      "saturationLevel": {
+        "description": "Saturation intensity adjustment, must be between 0 and 2. Default: 1.",
+        "type": "number"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "saturationLevel"
+    ],
+    "source_file": "adjust-saturation.py",
+    "category_path": "color_transforms"
+  },
+  "repair": {
+    "tool_name": "repair",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.misc.repair",
+    "description": "This function repairs a PDF file by sending it to the specified API.  \nIt requires the input file name to be provided as a parameter.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed. Required.",
+        "type": "array"
+      }
+    },
+    "required_args": [
+      "fileInput"
+    ],
+    "source_file": "repair.py",
+    "category_path": "misc"
+  },
+  "auto_rename": {
+    "tool_name": "auto_rename",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.misc.auto-rename",
+    "description": "Extracts the header from a PDF file and optionally uses the first text as a fallback if no suitable title is found.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed.",
+        "type": "array"
+      },
+      "useFirstTextAsFallback": {
+        "description": "Flag indicating whether to use the first text as a fallback if no suitable title is found. Defaults to false.",
+        "type": "boolean",
+        "default": false
+      }
+    },
+    "required_args": [
+      "fileInput"
+    ],
+    "source_file": "auto-rename.py",
+    "category_path": "misc"
+  },
+  "flatten": {
+    "tool_name": "flatten",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.misc.flatten",
+    "description": "Flattens PDF form fields or the full page based on the provided parameters.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed. Required.",
+        "type": "array"
+      },
+      "flattenOnlyForms": {
+        "description": "True to flatten only the forms, false to flatten full PDF (Convert page to image). Default is false.",
+        "type": "boolean"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "flattenOnlyForms"
+    ],
+    "source_file": "flatten.py",
+    "category_path": "misc"
+  },
+  "add_image": {
+    "tool_name": "add_image",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.misc.add-image",
+    "description": "Overlay an image onto a PDF file at specified coordinates.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed.",
+        "type": "array"
+      },
+      "imageFile": {
+        "description": "Image file to overlay on the PDF.",
+        "type": "array"
+      },
+      "x": {
+        "description": "The x-coordinate at which to place the top-left corner of the image. Default value: 0.",
+        "type": "number"
+      },
+      "y": {
+        "description": "The y-coordinate at which to place the top-left corner of the image. Default value: 0.",
+        "type": "number"
+      },
+      "everyPage": {
+        "description": "Whether to overlay the image onto every page of the PDF. Default value: false.",
+        "type": "boolean"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "imageFile",
+      "x",
+      "y",
+      "everyPage"
+    ],
+    "source_file": "add-image.py",
+    "category_path": "misc"
+  },
+  "extract_images": {
+    "tool_name": "extract_images",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.misc.extract-images",
+    "description": "Extract images from a PDF file and return the results.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed.",
+        "type": "array"
+      },
+      "format": {
+        "description": "The output image format e.g., 'png', 'jpeg', or 'gif'. Allowed values: [ png, jpeg, gif ].",
+        "type": "string"
+      },
+      "allowDuplicates": {
+        "description": "Boolean to enable/disable the saving of duplicate images, true to enable duplicates. Default is false.",
+        "type": "boolean"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "format",
+      "allowDuplicates"
+    ],
+    "source_file": "extract-images.py",
+    "category_path": "misc"
+  },
+  "add_stamp": {
+    "tool_name": "add_stamp",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.misc.add-stamp",
+    "description": "Adds a stamp to a PDF file based on the provided parameters.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed.",
+        "type": "array"
+      },
+      "pageNumbers": {
+        "description": "The pages to select, Supports ranges (e.g., '1,3,5-9'), or 'all' or functions in the format 'an+b' where 'a' is the multiplier of the page number 'n', and 'b' is a constant (e.g., '2n+1', '3n', '6n-5')",
+        "type": "string"
+      },
+      "stampType": {
+        "description": "The stamp type (text or image). Allowed values: [ text, image ].",
+        "type": "string"
+      },
+      "stampText": {
+        "description": "The stamp text",
+        "type": "string"
+      },
+      "stampImage": {
+        "description": "Input image file for the stamp.",
+        "type": "array"
+      },
+      "alphabet": {
+        "description": "The selected alphabet. Allowed values: [ roman, arabic, japanese, korean, chinese ]. Default value: roman.",
+        "type": "string"
+      },
+      "fontSize": {
+        "description": "The font size of the stamp text. Default value: example: 30.",
+        "type": "number"
+      },
+      "rotation": {
+        "description": "The rotation of the stamp in degrees. Default value: example: 0.",
+        "type": "number"
+      },
+      "opacity": {
+        "description": "The opacity of the stamp (0.0 - 1.0). Default value: example: 0.5.",
+        "type": "number"
+      },
+      "position": {
+        "description": "Position for stamp placement based on a 1-9 grid (1: bottom-left, 2: bottom-center, ..., 9: top-right). Default value: example: 1.",
+        "type": "integer"
+      },
+      "overrideX": {
+        "description": "Override X coordinate for stamp placement. If set, it will override the position-based calculation. Negative value means no override. Default value: example: -1.",
+        "type": "number"
+      },
+      "overrideY": {
+        "description": "Override Y coordinate for stamp placement. If set, it will override the position-based calculation. Negative value means no override. Default value: example: -1.",
+        "type": "number"
+      },
+      "customMargin": {
+        "description": "Specifies the margin size for the stamp. Allowed values: [ small, medium, large, x-large ]. Default value: medium.",
+        "type": "string"
+      },
+      "customColor": {
+        "description": "The color for stamp. Default value: #d3d3d3.",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "pageNumbers",
+      "stampType",
+      "stampText",
+      "stampImage",
+      "alphabet",
+      "fontSize",
+      "rotation",
+      "opacity",
+      "position",
+      "overrideX",
+      "overrideY",
+      "customMargin",
+      "customColor"
+    ],
+    "source_file": "add-stamp.py",
+    "category_path": "misc"
+  },
+  "remove_blanks": {
+    "tool_name": "remove_blanks",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.misc.remove-blanks",
+    "description": "This function removes blank pages from a PDF file based on specified thresholds for blankness.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed. This parameter is required.",
+        "type": "array"
+      },
+      "threshold": {
+        "description": "The threshold value to determine blank pages. Default value: example: 10.",
+        "type": "integer"
+      },
+      "whitePercent": {
+        "description": "The percentage of white color on a page to consider it as blank. Default value: example: 99.9.",
+        "type": "number"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "threshold",
+      "whitePercent"
+    ],
+    "source_file": "remove-blanks.py",
+    "category_path": "misc"
+  },
+  "extract_image_scans": {
+    "tool_name": "extract_image_scans",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.misc.extract-image-scans",
+    "description": "Extract image scans from an input file using specified parameters.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed.",
+        "type": "array"
+      },
+      "angleThreshold": {
+        "description": "The angle threshold for the image scan extraction. Default value: example: 5.",
+        "type": ""
+      },
+      "tolerance": {
+        "description": "The tolerance for the image scan extraction. Default value: example: 20.",
+        "type": ""
+      },
+      "minArea": {
+        "description": "The minimum area for the image scan extraction. Default value: example: 8000.",
+        "type": ""
+      },
+      "minContourArea": {
+        "description": "The minimum contour area for the image scan extraction. Default value: example: 500.",
+        "type": ""
+      },
+      "borderSize": {
+        "description": "The border size for the image scan extraction. Default value: example: 1.",
+        "type": ""
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "angleThreshold",
+      "tolerance",
+      "minArea",
+      "minContourArea",
+      "borderSize"
+    ],
+    "source_file": "extract-image-scans.py",
+    "category_path": "misc"
+  },
+  "auto_split_pdf": {
+    "tool_name": "auto_split_pdf",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.misc.auto-split-pdf",
+    "description": "Automatically splits PDF pages into separate documents based on the provided input file.  \nThe duplex mode can be activated to remove the page following the divider as well.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed. This parameter is required.",
+        "type": "array"
+      },
+      "duplexMode": {
+        "description": "Flag indicating if the duplex mode is active, where the page after the divider also gets removed. Default value: false.",
+        "type": "boolean",
+        "default": false
+      }
+    },
+    "required_args": [
+      "fileInput"
+    ],
+    "source_file": "auto-split-pdf.py",
+    "category_path": "misc"
+  },
+  "show_javascript": {
+    "tool_name": "show_javascript",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.misc.show-javascript",
+    "description": "Grabs all JS from a PDF and returns a single JS file with all code.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed. Required.",
+        "type": "array"
+      }
+    },
+    "required_args": [
+      "fileInput"
+    ],
+    "source_file": "show-javascript.py",
+    "category_path": "misc"
+  },
+  "compress_pdf": {
+    "tool_name": "compress_pdf",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.misc.compress-pdf",
+    "description": "Optimize a PDF file by applying compression based on the specified optimization level and expected output size.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed. This parameter is required.",
+        "type": "array"
+      },
+      "optimizeLevel": {
+        "description": "The level of optimization to apply to the PDF file. Higher values indicate greater compression but may reduce quality. Allowed values: [1, 2, 3, 4, 5]. Default is None.",
+        "type": "integer"
+      },
+      "expectedOutputSize": {
+        "description": "The expected output size, e.g. '100MB', '25KB', etc. Default is None.",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "optimizeLevel",
+      "expectedOutputSize"
+    ],
+    "source_file": "compress-pdf.py",
+    "category_path": "misc"
+  },
+  "add_page_numbers": {
+    "tool_name": "add_page_numbers",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.misc.add-page-numbers",
+    "description": "Adds page numbers to a PDF document based on the provided parameters.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed.",
+        "type": "array"
+      },
+      "pageNumbers": {
+        "description": "The pages to select, Supports ranges (e.g., '1,3,5-9'), or 'all' or functions in the format 'an+b' where 'a' is the multiplier of the page number 'n', and 'b' is a constant (e.g., '2n+1', '3n', '6n-5').",
+        "type": ""
+      },
+      "customMargin": {
+        "description": "Custom margin: small/medium/large. Allowed values: [small, medium, large].",
+        "type": ""
+      },
+      "fontSize": {
+        "description": "Font size.",
+        "type": ""
+      },
+      "fontType": {
+        "description": "Font type.",
+        "type": ""
+      },
+      "position": {
+        "description": "Position: 1 of 9 positions. Default value: maximum: 9.",
+        "type": ""
+      },
+      "startingNumber": {
+        "description": "Starting number. Default value: minimum: 1.",
+        "type": ""
+      },
+      "pagesToNumber": {
+        "description": "Which pages to number, default all.",
+        "type": ""
+      },
+      "customText": {
+        "description": "Custom text: defaults to just number but can have things like 'Page {n} of {p}'.",
+        "type": ""
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "pageNumbers",
+      "customMargin",
+      "fontSize",
+      "fontType",
+      "position",
+      "startingNumber",
+      "pagesToNumber",
+      "customText"
+    ],
+    "source_file": "add-page-numbers.py",
+    "category_path": "misc"
+  },
+  "update_metadata": {
+    "tool_name": "update_metadata",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.misc.update-metadata",
+    "description": "Update metadata of a PDF file.  \nThis function allows you to update various metadata fields of a PDF document, including author, creation date, and more.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed.",
+        "type": "array"
+      },
+      "deleteAll": {
+        "description": "Delete all metadata if set to true",
+        "type": "boolean"
+      },
+      "author": {
+        "description": "The author of the document",
+        "type": "string"
+      },
+      "creationDate": {
+        "description": "The creation date of the document (format: yyyy/MM/dd HH:mm:ss)",
+        "type": "string"
+      },
+      "creator": {
+        "description": "The creator of the document",
+        "type": "string"
+      },
+      "keywords": {
+        "description": "The keywords for the document",
+        "type": "string"
+      },
+      "modificationDate": {
+        "description": "The modification date of the document (format: yyyy/MM/dd HH:mm:ss)",
+        "type": "string"
+      },
+      "producer": {
+        "description": "The producer of the document",
+        "type": "string"
+      },
+      "subject": {
+        "description": "The subject of the document",
+        "type": "string"
+      },
+      "title": {
+        "description": "The title of the document",
+        "type": "string"
+      },
+      "trapped": {
+        "description": "The trapped status of the document",
+        "type": "string"
+      },
+      "allRequestParams": {
+        "description": "Map list of key and value of custom parameters. Note these must start with customKey and customValue if they are non-standard",
+        "type": "object"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "deleteAll",
+      "author",
+      "creationDate",
+      "creator",
+      "keywords",
+      "modificationDate",
+      "producer",
+      "subject",
+      "title",
+      "trapped",
+      "allRequestParams"
+    ],
+    "source_file": "update-metadata.py",
+    "category_path": "misc"
+  },
+  "add_password": {
+    "tool_name": "add_password",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.security.add-password",
+    "description": "Adds a password to a PDF file, allowing for various permissions and restrictions.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed.",
+        "type": "array"
+      },
+      "ownerPassword": {
+        "description": "The owner password to be added to the PDF file (Restricts what can be done with the document once it is opened).",
+        "type": ""
+      },
+      "password": {
+        "description": "The password to be added to the PDF file (Restricts the opening of the document itself).",
+        "type": ""
+      },
+      "keyLength": {
+        "description": "The length of the encryption key. Allowed values: [40, 128, 256]. Default value: 256.",
+        "type": ""
+      },
+      "canAssembleDocument": {
+        "description": "Whether the document assembly is allowed. Default value: false.",
+        "type": ""
+      },
+      "canExtractContent": {
+        "description": "Whether content extraction for accessibility is allowed. Default value: false.",
+        "type": ""
+      },
+      "canExtractForAccessibility": {
+        "description": "Whether content extraction for accessibility is allowed. Default value: false.",
+        "type": ""
+      },
+      "canFillInForm": {
+        "description": "Whether form filling is allowed. Default value: false.",
+        "type": ""
+      },
+      "canModify": {
+        "description": "Whether the document modification is allowed. Default value: false.",
+        "type": ""
+      },
+      "canModifyAnnotations": {
+        "description": "Whether modification of annotations is allowed. Default value: false.",
+        "type": ""
+      },
+      "canPrint": {
+        "description": "Whether printing of the document is allowed. Default value: false.",
+        "type": ""
+      },
+      "canPrintFaithful": {
+        "description": "Whether faithful printing is allowed. Default value: false.",
+        "type": ""
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "ownerPassword",
+      "password",
+      "keyLength",
+      "canAssembleDocument",
+      "canExtractContent",
+      "canExtractForAccessibility",
+      "canFillInForm",
+      "canModify",
+      "canModifyAnnotations",
+      "canPrint",
+      "canPrintFaithful"
+    ],
+    "source_file": "add-password.py",
+    "category_path": "security"
+  },
+  "get_info_on_pdf": {
+    "tool_name": "get_info_on_pdf",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.security.get-info-on-pdf",
+    "description": "This function sends a POST request to the API to retrieve information on a PDF file.  \nIt requires a file input and an additional parameter for processing.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed.",
+        "type": "array"
+      },
+      "parameter1": {
+        "description": "parameter1 for api",
+        "type": "integer"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "parameter1"
+    ],
+    "source_file": "get-info-on-pdf.py",
+    "category_path": "security"
+  },
+  "remove_password": {
+    "tool_name": "remove_password",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.security.remove-password",
+    "description": "Remove password from a PDF file using the specified password.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed. Required.",
+        "type": "array"
+      },
+      "password": {
+        "description": "The password of the PDF file. Required.",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "password"
+    ],
+    "source_file": "remove-password.py",
+    "category_path": "security"
+  },
+  "remove_cert_sign": {
+    "tool_name": "remove_cert_sign",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.security.remove-cert-sign",
+    "description": "Remove digital signature from a PDF file.  \nThis function sends a request to the API to remove the digital signature from the specified PDF file.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed. Required.",
+        "type": "array"
+      }
+    },
+    "required_args": [
+      "fileInput"
+    ],
+    "source_file": "remove-cert-sign.py",
+    "category_path": "security"
+  },
+  "auto_redact": {
+    "tool_name": "auto_redact",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.security.auto-redact",
+    "description": "Redacts specified text from a PDF document and optionally converts it to an image.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed.",
+        "type": "array"
+      },
+      "listOfText": {
+        "description": "List of text to redact from the PDF",
+        "type": "string"
+      },
+      "useRegex": {
+        "description": "Whether to use regex for the listOfText. Default value: false.",
+        "type": "boolean"
+      },
+      "wholeWordSearch": {
+        "description": "Whether to use whole word search. Default value: false.",
+        "type": "boolean"
+      },
+      "redactColor": {
+        "description": "The color for redaction. Default value: #000000.",
+        "type": "string"
+      },
+      "customPadding": {
+        "description": "Custom padding for redaction",
+        "type": "integer"
+      },
+      "convertPDFToImage": {
+        "description": "Convert the redacted PDF to an image. Default value: false.",
+        "type": "boolean"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "listOfText",
+      "useRegex",
+      "wholeWordSearch",
+      "redactColor",
+      "customPadding",
+      "convertPDFToImage"
+    ],
+    "source_file": "auto-redact.py",
+    "category_path": "security"
+  },
+  "sanitize_pdf": {
+    "tool_name": "sanitize_pdf",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.security.sanitize-pdf",
+    "description": "Sanitize a PDF file by removing specified elements such as JavaScript, embedded files, metadata, links, and fonts.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed.",
+        "type": "array"
+      },
+      "removeJavaScript": {
+        "description": "Remove JavaScript actions from the PDF. Default value: false.",
+        "type": "boolean"
+      },
+      "removeEmbeddedFiles": {
+        "description": "Remove embedded files from the PDF. Default value: false.",
+        "type": "boolean"
+      },
+      "removeMetadata": {
+        "description": "Remove metadata from the PDF. Default value: false.",
+        "type": "boolean"
+      },
+      "removeLinks": {
+        "description": "Remove links from the PDF. Default value: false.",
+        "type": "boolean"
+      },
+      "removeFonts": {
+        "description": "Remove fonts from the PDF. Default value: false.",
+        "type": "boolean"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "removeJavaScript",
+      "removeEmbeddedFiles",
+      "removeMetadata",
+      "removeLinks",
+      "removeFonts"
+    ],
+    "source_file": "sanitize-pdf.py",
+    "category_path": "security"
+  },
+  "remove_pages": {
+    "tool_name": "remove_pages",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.general.remove-pages",
+    "description": "Remove specified pages from a PDF file.  \nThis function allows you to remove pages from a PDF by specifying the page numbers or ranges.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed. Required.",
+        "type": "array"
+      },
+      "pageNumbers": {
+        "description": "The pages to select. Supports ranges (e.g., '1,3,5-9'), 'all', or functions in the format 'an+b' where 'a' is the multiplier of the page number 'n', and 'b' is a constant (e.g., '2n+1', '3n', '6n-5'). Default is 'all'.",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "pageNumbers"
+    ],
+    "source_file": "remove-pages.py",
+    "category_path": "general"
+  },
+  "split_by_size_or_count": {
+    "tool_name": "split_by_size_or_count",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.general.split-by-size-or-count",
+    "description": "Auto split PDF pages into separate documents based on size or count.  \nThis function allows you to specify how to split the PDF files, either by size, page count, or document count.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed. This parameter is required.",
+        "type": "array"
+      },
+      "splitType": {
+        "description": "Determines the type of split: 0 for size, 1 for page count, 2 for document count. Default value: 0.",
+        "type": "integer"
+      },
+      "splitValue": {
+        "description": "Value for split: size in MB (e.g., '10MB') or number of pages (e.g., '5'). Default value: 10MB.",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "splitType",
+      "splitValue"
+    ],
+    "source_file": "split-by-size-or-count.py",
+    "category_path": "general"
+  },
+  "rearrange_pages": {
+    "tool_name": "rearrange_pages",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.general.rearrange-pages",
+    "description": "Rearranges pages in a PDF file based on specified parameters.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed. Required.",
+        "type": "array"
+      },
+      "pageNumbers": {
+        "description": "The pages to select. Supports ranges (e.g., '1,3,5-9'), 'all', or functions in the format 'an+b'. Default: None.",
+        "type": "string"
+      },
+      "customMode": {
+        "description": "The custom mode for page rearrangement. Valid values: REVERSE_ORDER, DUPLEX_SORT, BOOKLET_SORT, ODD_EVEN_SPLIT, ODD_EVEN_MERGE, REMOVE_FIRST, REMOVE_LAST, REMOVE_FIRST_AND_LAST. Default: None.",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "pageNumbers",
+      "customMode"
+    ],
+    "source_file": "rearrange-pages.py",
+    "category_path": "general"
+  },
+  "multi_page_layout": {
+    "tool_name": "multi_page_layout",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.general.multi-page-layout",
+    "description": "Merges multiple pages of a PDF document into a single page.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed.",
+        "type": "array"
+      },
+      "pagesPerSheet": {
+        "description": "The number of pages to fit onto a single sheet in the output PDF. Allowed values: [2, 3, 4, 9, 16].",
+        "type": "integer"
+      },
+      "addBorder": {
+        "description": "Boolean for if you wish to add border around the pages. Default is False.",
+        "type": "boolean",
+        "default": false
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "pagesPerSheet"
+    ],
+    "source_file": "multi-page-layout.py",
+    "category_path": "general"
+  },
+  "crop": {
+    "tool_name": "crop",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.general.crop",
+    "description": "Crops a PDF document based on the specified parameters.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed.",
+        "type": "array"
+      },
+      "x": {
+        "description": "The x-coordinate of the top-left corner of the crop area, default is 0.",
+        "type": "number"
+      },
+      "y": {
+        "description": "The y-coordinate of the top-left corner of the crop area, default is 0.",
+        "type": "number"
+      },
+      "width": {
+        "description": "The width of the crop area, default is the full width of the document.",
+        "type": "number"
+      },
+      "height": {
+        "description": "The height of the crop area, default is the full height of the document.",
+        "type": "number"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "x",
+      "y",
+      "width",
+      "height"
+    ],
+    "source_file": "crop.py",
+    "category_path": "general"
+  },
+  "split_pages": {
+    "tool_name": "split_pages",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.general.split-pages",
+    "description": "Splits a PDF file into separate documents based on specified page numbers.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed. Required.",
+        "type": "array"
+      },
+      "pageNumbers": {
+        "description": "The pages to select. Supports ranges (e.g., '1,3,5-9'), 'all', or functions in the format 'an+b' where 'a' is the multiplier of the page number 'n', and 'b' is a constant (e.g., '2n+1', '3n', '6n-5'). Default is 'all'.",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "pageNumbers"
+    ],
+    "source_file": "split-pages.py",
+    "category_path": "general"
+  },
+  "overlay_pdfs": {
+    "tool_name": "overlay_pdfs",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.general.overlay-pdfs",
+    "description": "Overlays PDF files in various modes based on the provided parameters.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed. This parameter is required.",
+        "type": "array"
+      },
+      "overlayFiles": {
+        "description": "An array of PDF files to be used as overlays on the base PDF. The order in these files is applied based on the selected mode.",
+        "type": "array"
+      },
+      "overlayMode": {
+        "description": "The mode of overlaying: 'SequentialOverlay' for sequential application, 'InterleavedOverlay' for round-robin application, 'FixedRepeatOverlay' for fixed repetition based on provided counts. This parameter is required.",
+        "type": "string"
+      },
+      "counts": {
+        "description": "An array of integers specifying the number of times each corresponding overlay file should be applied in the 'FixedRepeatOverlay' mode. This should match the length of the overlayFiles array.",
+        "type": "array"
+      },
+      "overlayPosition": {
+        "description": "Overlay position 0 is Foreground, 1 is Background. Default is 0.",
+        "type": "integer"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "overlayFiles",
+      "overlayMode",
+      "counts",
+      "overlayPosition"
+    ],
+    "source_file": "overlay-pdfs.py",
+    "category_path": "general"
+  },
+  "merge_pdfs": {
+    "tool_name": "merge_pdfs",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.general.merge-pdfs",
+    "description": "Merges multiple PDF files into one, with optional sorting and certificate signature removal.",
+    "args": {
+      "fileInput": {
+        "description": "Input PDF files to be processed.",
+        "type": "array"
+      },
+      "sortType": {
+        "description": "The type of sorting to be applied on the input files before merging. Allowed values: [orderProvided, byFileName, byDateModified, byDateCreated, byPDFTitle]. Default value: orderProvided.",
+        "type": "string"
+      },
+      "removeCertSign": {
+        "description": "Indicates whether to remove certificate signatures.",
+        "type": "boolean"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "sortType",
+      "removeCertSign"
+    ],
+    "source_file": "merge-pdfs.py",
+    "category_path": "general"
+  },
+  "scale_pages": {
+    "tool_name": "scale_pages",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.general.scale-pages",
+    "description": "Change the size of a PDF page/document by scaling the pages and content.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed. This parameter is required.",
+        "type": "array"
+      },
+      "pageSize": {
+        "description": "The scale of pages in the output PDF. Acceptable values are A0-A6, LETTER, LEGAL, KEEP. Default is None.",
+        "type": "string"
+      },
+      "scaleFactor": {
+        "description": "The scale of the content on the pages of the output PDF. Acceptable values are floats. Default is None.",
+        "type": "number"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "pageSize",
+      "scaleFactor"
+    ],
+    "source_file": "scale-pages.py",
+    "category_path": "general"
+  },
+  "split_pdf_by_sections": {
+    "tool_name": "split_pdf_by_sections",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.general.split-pdf-by-sections",
+    "description": "Splits PDF pages into smaller sections based on specified horizontal and vertical divisions,  \nwith an option to merge the resulting sections into a single PDF.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed.",
+        "type": "array"
+      },
+      "horizontalDivisions": {
+        "description": "Number of horizontal divisions for each PDF page. Default value: 2.",
+        "type": "integer"
+      },
+      "verticalDivisions": {
+        "description": "Number of vertical divisions for each PDF page. Default value: 2.",
+        "type": "integer"
+      },
+      "merge": {
+        "description": "Merge the split documents into a single PDF. Default value: true.",
+        "type": "boolean"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "horizontalDivisions",
+      "verticalDivisions",
+      "merge"
+    ],
+    "source_file": "split-pdf-by-sections.py",
+    "category_path": "general"
+  },
+  "pdf_to_single_page": {
+    "tool_name": "pdf_to_single_page",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.general.pdf-to-single-page",
+    "description": "Convert a multi-page PDF into a single long page PDF.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed. Required.",
+        "type": "array"
+      }
+    },
+    "required_args": [
+      "fileInput"
+    ],
+    "source_file": "pdf-to-single-page.py",
+    "category_path": "general"
+  },
+  "rotate_pdf": {
+    "tool_name": "rotate_pdf",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.general.rotate-pdf",
+    "description": "Rotate a PDF file by a specified angle.  \nThis function sends a request to rotate the provided PDF file based on the given angle.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed. This parameter is required.",
+        "type": "array"
+      },
+      "angle": {
+        "description": "The angle by which to rotate the PDF file. This should be a multiple of 90. Default value: 90.",
+        "type": "integer"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "angle"
+    ],
+    "source_file": "rotate-pdf.py",
+    "category_path": "general"
+  },
+  "remove_image_pdf": {
+    "tool_name": "remove_image_pdf",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.general.remove-image-pdf",
+    "description": "Remove images from a PDF file to reduce the file size.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed. Required.",
+        "type": "array"
+      }
+    },
+    "required_args": [
+      "fileInput"
+    ],
+    "source_file": "remove-image-pdf.py",
+    "category_path": "general"
+  },
+  "filter_page_rotation": {
+    "tool_name": "filter_page_rotation",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.filter.filter-page-rotation",
+    "description": "Checks if a PDF is of a certain rotation based on the provided parameters.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed.",
+        "type": "array"
+      },
+      "comparator": {
+        "description": "The comparison type, accepts Greater, Equal, Less than. Allowed values: [ Greater, Equal, Less ].",
+        "type": "string"
+      },
+      "rotation": {
+        "description": "Rotation in degrees, required.",
+        "type": "integer"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "comparator",
+      "rotation"
+    ],
+    "source_file": "filter-page-rotation.py",
+    "category_path": "filter"
+  },
+  "filter_contains_image": {
+    "tool_name": "filter_contains_image",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.filter.filter-contains-image",
+    "description": "Checks if a PDF contains an image on specified pages.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed. Required.",
+        "type": "array"
+      },
+      "pageNumbers": {
+        "description": "The pages to select. Supports ranges (e.g., '1,3,5-9'), or 'all' or functions in the format 'an+b' where 'a' is the multiplier of the page number 'n', and 'b' is a constant (e.g., '2n+1', '3n', '6n-5'). Default is 'all'.",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "pageNumbers"
+    ],
+    "source_file": "filter-contains-image.py",
+    "category_path": "filter"
+  },
+  "filter_page_size": {
+    "tool_name": "filter_page_size",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.filter.filter-page-size",
+    "description": "Checks if a PDF is of a certain size based on the provided comparator and standard page size.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed. Required.",
+        "type": "array"
+      },
+      "comparator": {
+        "description": "The comparison type, accepts Greater, Equal, Less than. Allowed values: [ Greater, Equal, Less ].",
+        "type": "string"
+      },
+      "standardPageSize": {
+        "description": "Standard Page Size. Required.",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "comparator",
+      "standardPageSize"
+    ],
+    "source_file": "filter-page-size.py",
+    "category_path": "filter"
+  },
+  "filter_page_count": {
+    "tool_name": "filter_page_count",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.filter.filter-page-count",
+    "description": "Checks if a PDF is greater, less, or equal to a set page count.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed. Required.",
+        "type": "array"
+      },
+      "comparator": {
+        "description": "The comparison type, accepts Greater, Equal, Less than. Allowed values: [ Greater, Equal, Less ]. Default: None.",
+        "type": "string"
+      },
+      "pageCount": {
+        "description": "Count. Default: None.",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "comparator",
+      "pageCount"
+    ],
+    "source_file": "filter-page-count.py",
+    "category_path": "filter"
+  },
+  "filter_contains_text": {
+    "tool_name": "filter_contains_text",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.filter.filter-contains-text",
+    "description": "Checks if a PDF contains the specified text and returns true if it does.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed. Required.",
+        "type": "array"
+      },
+      "pageNumbers": {
+        "description": "The pages to select. Supports ranges (e.g., '1,3,5-9'), or 'all' or functions in the format 'an+b' where 'a' is the multiplier of the page number 'n', and 'b' is a constant (e.g., '2n+1', '3n', '6n-5'). Default is 'all'.",
+        "type": "string"
+      },
+      "text": {
+        "description": "The text to check for. Required.",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "pageNumbers",
+      "text"
+    ],
+    "source_file": "filter-contains-text.py",
+    "category_path": "filter"
+  },
+  "filter_file_size": {
+    "tool_name": "filter_file_size",
+    "app_name": "stirling-pdf",
+    "module_path": "tools.stirling-pdf.filter.filter-file-size",
+    "description": "Checks if a PDF is a set file size based on the provided comparator and file size.",
+    "args": {
+      "fileInput": {
+        "description": "Input file name to be processed. Required.",
+        "type": "array"
+      },
+      "comparator": {
+        "description": "The comparison type, accepts Greater, Equal, Less than. Allowed values: [Greater, Equal, Less]. Default: None.",
+        "type": "string"
+      },
+      "fileSize": {
+        "description": "File Size. Required.",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "comparator",
+      "fileSize"
+    ],
+    "source_file": "filter-file-size.py",
+    "category_path": "filter"
+  },
+  "optimize_video_device": {
+    "tool_name": "optimize_video_device",
+    "app_name": "video_processor",
+    "module_path": "tools.video_processor.compression_optimization.optimize-video-device",
+    "description": "Optimize video for specific device playback.",
+    "args": {
+      "fileInput": {
+        "description": "Input file to be operated.",
+        "type": "array"
+      },
+      "targetDevice": {
+        "description": "Target device category. Options: 'MOBILE', 'TABLET', 'TV', 'DESKTOP'. Required.",
+        "type": "string"
+      },
+      "maxResolution": {
+        "description": "Maximum resolution for optimized video. Options: '480p', '720p', '1080p', '2K', '4K'. Default: '1080p'.",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "targetDevice",
+      "maxResolution"
+    ],
+    "source_file": "optimize-video-device.py",
+    "category_path": "compression_optimization"
+  },
+  "compress_video": {
+    "tool_name": "compress_video",
+    "app_name": "video_processor",
+    "module_path": "tools.video_processor.compression_optimization.compress-video",
+    "description": "Compress video file while balancing quality and size.",
+    "args": {
+      "fileInput": {
+        "description": "Input video file to compress.",
+        "type": "array"
+      },
+      "targetSize": {
+        "description": "Target file size in MB (0 for auto). Default: 0.",
+        "type": "integer"
+      },
+      "compressionLevel": {
+        "description": "Compression quality level. Options: LOW, MEDIUM, HIGH, VERY_HIGH. Default: MEDIUM.",
+        "type": "string"
+      },
+      "reduceResolution": {
+        "description": "Allow reducing resolution to achieve compression. Default: true.",
+        "type": "boolean"
+      },
+      "outputFormat": {
+        "description": "Format of compressed video. Options: MP4, WEBM, MKV. Default: MP4.",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "targetSize",
+      "compressionLevel",
+      "reduceResolution",
+      "outputFormat"
+    ],
+    "source_file": "compress-video.py",
+    "category_path": "compression_optimization"
+  },
+  "optimize_video_streaming": {
+    "tool_name": "optimize_video_streaming",
+    "app_name": "video_processor",
+    "module_path": "tools.video_processor.compression_optimization.optimize-video-streaming",
+    "description": "Optimize video for web streaming.",
+    "args": {
+      "fileInput": {
+        "description": "Input file to be operated.",
+        "type": "array"
+      },
+      "targetPlatform": {
+        "description": "Target streaming platform. Options: WEB, YOUTUBE, FACEBOOK, INSTAGRAM, TWITTER. Default: 'WEB'.",
+        "type": "string",
+        "default": "WEB"
+      },
+      "qualityLevel": {
+        "description": "Quality level for streaming. Options: SD, HD, FULL_HD, ULTRA_HD. Default: 'HD'.",
+        "type": "string",
+        "default": "HD"
+      },
+      "enableFastStart": {
+        "description": "Optimize for fast playback start. Default: true.",
+        "type": "boolean",
+        "default": true
+      }
+    },
+    "required_args": [
+      "fileInput"
+    ],
+    "source_file": "optimize-video-streaming.py",
+    "category_path": "compression_optimization"
+  },
+  "detect_video_scenes_basic": {
+    "tool_name": "detect_video_scenes_basic",
+    "app_name": "video_processor",
+    "module_path": "tools.video_processor.analysis_extraction.detect-video-scenes-basic",
+    "description": "Basic scene change detection using simple threshold analysis.",
+    "args": {
+      "fileInput": {
+        "description": "Input video file to analyze.",
+        "type": "array"
+      },
+      "threshold": {
+        "description": "Threshold for scene change detection (0.1-1.0). Default: 0.4.",
+        "type": "number"
+      },
+      "minSceneDuration": {
+        "description": "Minimum scene duration in seconds. Default: 1.0.",
+        "type": "number"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "threshold",
+      "minSceneDuration"
+    ],
+    "source_file": "detect-video-scenes-basic.py",
+    "category_path": "analysis_extraction"
+  },
+  "extract_video_info": {
+    "tool_name": "extract_video_info",
+    "app_name": "video_processor",
+    "module_path": "tools.video_processor.analysis_extraction.extract-video-info",
+    "description": "Extract comprehensive metadata and technical information from video.",
+    "args": {
+      "fileInput": {
+        "description": "Input video file to analyze.",
+        "type": "array"
+      },
+      "includeStreams": {
+        "description": "Include detailed stream information. Default: true.",
+        "type": "boolean"
+      },
+      "includeChapters": {
+        "description": "Include chapter information if available. Default: true.",
+        "type": "boolean"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "includeStreams",
+      "includeChapters"
+    ],
+    "source_file": "extract-video-info.py",
+    "category_path": "analysis_extraction"
+  },
+  "create_video_thumbnail": {
+    "tool_name": "create_video_thumbnail",
+    "app_name": "video_processor",
+    "module_path": "tools.video_processor.analysis_extraction.create-video-thumbnail",
+    "description": "Generate thumbnail image from video.",
+    "args": {
+      "fileInput": {
+        "description": "Input video file to create thumbnail from.",
+        "type": "array"
+      },
+      "timeOffset": {
+        "description": "Time in seconds to capture thumbnail (negative values for percentage from end). Default: 0.0.",
+        "type": "number"
+      },
+      "width": {
+        "description": "Width of thumbnail in pixels (0 for auto). Default: 0.",
+        "type": "integer"
+      },
+      "height": {
+        "description": "Height of thumbnail in pixels (0 for auto). Default: 0.",
+        "type": "integer"
+      },
+      "imageFormat": {
+        "description": "Output image format. Options: 'JPG', 'PNG', 'WEBP'. Default: 'JPG'.",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "timeOffset",
+      "width",
+      "height",
+      "imageFormat"
+    ],
+    "source_file": "create-video-thumbnail.py",
+    "category_path": "analysis_extraction"
+  },
+  "extract_video_frames": {
+    "tool_name": "extract_video_frames",
+    "app_name": "video_processor",
+    "module_path": "tools.video_processor.analysis_extraction.extract-video-frames",
+    "description": "Extract frames from a video as an image sequence.",
+    "args": {
+      "fileInput": {
+        "description": "Input video file to extract frames from.",
+        "type": "array"
+      },
+      "frameRate": {
+        "description": "Rate of frame extraction (frames per second, 0 for keyframes only). Default: 1.0.",
+        "type": "number"
+      },
+      "startTime": {
+        "description": "Start time in seconds. Default: 0.0.",
+        "type": "number"
+      },
+      "endTime": {
+        "description": "End time in seconds (0 for end of video). Default: 0.0.",
+        "type": "number"
+      },
+      "imageFormat": {
+        "description": "Output image format. Options: 'JPG', 'PNG', 'WEBP'. Default: 'JPG'. ",
+        "type": "string"
+      },
+      "imageQuality": {
+        "description": "Quality of output images (1-100). Default: 90.",
+        "type": "integer"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "frameRate",
+      "startTime",
+      "endTime",
+      "imageFormat",
+      "imageQuality"
+    ],
+    "source_file": "extract-video-frames.py",
+    "category_path": "analysis_extraction"
+  },
+  "adjust_audio_volume": {
+    "tool_name": "adjust_audio_volume",
+    "app_name": "video_processor",
+    "module_path": "tools.video_processor.audio_manipulation.adjust-audio-volume",
+    "description": "Adjust audio volume in a video.",
+    "args": {
+      "fileInput": {
+        "description": "Input video file to process.",
+        "type": "array"
+      },
+      "volumeFactor": {
+        "description": "Volume multiplier (0.0-2.0, where 1.0 is original volume).",
+        "type": "number"
+      },
+      "normalizeAudio": {
+        "description": "Whether to normalize audio after adjustment. Default: false.",
+        "type": "boolean"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "volumeFactor",
+      "normalizeAudio"
+    ],
+    "source_file": "adjust-audio-volume.py",
+    "category_path": "audio_manipulation"
+  },
+  "replace_audio_track": {
+    "tool_name": "replace_audio_track",
+    "app_name": "video_processor",
+    "module_path": "tools.video_processor.audio_manipulation.replace-audio-track",
+    "description": "Replace audio track in video with a new audio file.",
+    "args": {
+      "videoInput": {
+        "description": "Input video file to modify.",
+        "type": "array"
+      },
+      "audioInput": {
+        "description": "Audio file to use as new soundtrack.",
+        "type": "array"
+      },
+      "mixAudio": {
+        "description": "Whether to mix with existing audio or completely replace it. Default: false.",
+        "type": "boolean"
+      },
+      "audioVolume": {
+        "description": "Volume adjustment factor for new audio (0.0-2.0). Default: 1.0.",
+        "type": "number"
+      },
+      "outputFormat": {
+        "description": "Format of output video. Options: MP4, AVI, MOV, WEBM, MKV. Default: MP4.",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "videoInput",
+      "audioInput",
+      "mixAudio",
+      "audioVolume",
+      "outputFormat"
+    ],
+    "source_file": "replace-audio-track.py",
+    "category_path": "audio_manipulation"
+  },
+  "fade_audio": {
+    "tool_name": "fade_audio",
+    "app_name": "video_processor",
+    "module_path": "tools.video_processor.audio_manipulation.fade-audio",
+    "description": "Add fade-in and fade-out effects to video audio.",
+    "args": {
+      "fileInput": {
+        "description": "Input video file to process.",
+        "type": "array"
+      },
+      "fadeInDuration": {
+        "description": "Duration of audio fade-in in seconds. Default: 2.0",
+        "type": "number"
+      },
+      "fadeOutDuration": {
+        "description": "Duration of audio fade-out in seconds. Default: 2.0",
+        "type": "number"
+      },
+      "fadeType": {
+        "description": "Type of fade curve to apply. Options: 'LINEAR', 'EXPONENTIAL', 'LOGARITHMIC'. Default: 'LINEAR'",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "fadeInDuration",
+      "fadeOutDuration",
+      "fadeType"
+    ],
+    "source_file": "fade-audio.py",
+    "category_path": "audio_manipulation"
+  },
+  "add_background_music": {
+    "tool_name": "add_background_music",
+    "app_name": "video_processor",
+    "module_path": "tools.video_processor.audio_manipulation.add-background-music",
+    "description": "Add background music to a video with volume control.",
+    "args": {
+      "videoInput": {
+        "description": "Input video file to process.",
+        "type": "array"
+      },
+      "musicInput": {
+        "description": "Music file to add as background.",
+        "type": "array"
+      },
+      "musicVolume": {
+        "description": "Volume of background music (0.0-1.0). Default: 0.3.",
+        "type": "number"
+      },
+      "originalAudioVolume": {
+        "description": "Volume of original audio (0.0-1.0). Default: 1.0.",
+        "type": "number"
+      },
+      "loopMusic": {
+        "description": "Whether to loop music if shorter than video. Default: true.",
+        "type": "boolean"
+      }
+    },
+    "required_args": [
+      "videoInput",
+      "musicInput",
+      "musicVolume",
+      "originalAudioVolume",
+      "loopMusic"
+    ],
+    "source_file": "add-background-music.py",
+    "category_path": "audio_manipulation"
+  },
+  "extract_audio_track": {
+    "tool_name": "extract_audio_track",
+    "app_name": "video_processor",
+    "module_path": "tools.video_processor.audio_manipulation.extract-audio-track",
+    "description": "Extract audio from a video file.",
+    "args": {
+      "fileInput": {
+        "description": "Input video file to extract audio from.",
+        "type": "array"
+      },
+      "audioFormat": {
+        "description": "Output audio format. Options: 'MP3', 'WAV', 'FLAC'. Default: 'MP3'.",
+        "type": "string",
+        "default": "MP3"
+      },
+      "audioBitrate": {
+        "description": "Audio bitrate in kbps. Default: 192.",
+        "type": "integer",
+        "default": 192
+      }
+    },
+    "required_args": [
+      "fileInput"
+    ],
+    "source_file": "extract-audio-track.py",
+    "category_path": "audio_manipulation"
+  },
+  "adjust_video_speed": {
+    "tool_name": "adjust_video_speed",
+    "app_name": "video_processor",
+    "module_path": "tools.video_processor.enhancement_effects.adjust-video-speed",
+    "description": "Adjust playback speed of video.",
+    "args": {
+      "fileInput": {
+        "description": "Input video file to process.",
+        "type": "array"
+      },
+      "speedFactor": {
+        "description": "Speed multiplier (0.25 to 4.0, where 1.0 is original speed).",
+        "type": "number"
+      },
+      "adjustAudioPitch": {
+        "description": "Whether to adjust audio pitch with speed change. Default: true.",
+        "type": "boolean"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "speedFactor",
+      "adjustAudioPitch"
+    ],
+    "source_file": "adjust-video-speed.py",
+    "category_path": "enhancement_effects"
+  },
+  "add_video_watermark": {
+    "tool_name": "add_video_watermark",
+    "app_name": "video_processor",
+    "module_path": "tools.video_processor.enhancement_effects.add-video-watermark",
+    "description": "Add watermark image or text to video.",
+    "args": {
+      "fileInput": {
+        "description": "Input video file to watermark.",
+        "type": "array"
+      },
+      "watermarkType": {
+        "description": "Type of watermark to add. Must be either 'IMAGE' or 'TEXT'.",
+        "type": "string"
+      },
+      "watermarkImage": {
+        "description": "Image file to use as watermark (required if type is IMAGE).",
+        "type": "array"
+      },
+      "watermarkText": {
+        "description": "Text to use as watermark (required if type is TEXT).",
+        "type": "array"
+      },
+      "position": {
+        "description": "Position of watermark. Options: 'TOP_LEFT', 'TOP_RIGHT', 'BOTTOM_LEFT', 'BOTTOM_RIGHT', 'CENTER'. Default: 'BOTTOM_RIGHT'.",
+        "type": "string"
+      },
+      "opacity": {
+        "description": "Opacity of watermark (0.0-1.0). Default: 0.7.",
+        "type": "number"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "watermarkType",
+      "watermarkImage",
+      "watermarkText",
+      "position",
+      "opacity"
+    ],
+    "source_file": "add-video-watermark.py",
+    "category_path": "enhancement_effects"
+  },
+  "apply_video_filter": {
+    "tool_name": "apply_video_filter",
+    "app_name": "video_processor",
+    "module_path": "tools.video_processor.enhancement_effects.apply-video-filter",
+    "description": "Apply visual filter effects to video.",
+    "args": {
+      "fileInput": {
+        "description": "Input video file to process.",
+        "type": "array"
+      },
+      "filterType": {
+        "description": "Type of filter to apply. Options: SEPIA, GRAYSCALE, BLUR, SHARPEN, NEGATIVE.",
+        "type": "string"
+      },
+      "filterIntensity": {
+        "description": "Intensity of filter effect (0.0-1.0). Default: 1.0.",
+        "type": "number"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "filterType",
+      "filterIntensity"
+    ],
+    "source_file": "apply-video-filter.py",
+    "category_path": "enhancement_effects"
+  },
+  "enhance_video_colors": {
+    "tool_name": "enhance_video_colors",
+    "app_name": "video_processor",
+    "module_path": "tools.video_processor.enhancement_effects.enhance-video-colors",
+    "description": "Enhance video colors and apply color correction.",
+    "args": {
+      "fileInput": {
+        "description": "Input video file to enhance.",
+        "type": "array"
+      },
+      "brightness": {
+        "description": "Brightness adjustment (-1.0 to 1.0). Default: 0.0.",
+        "type": "number"
+      },
+      "contrast": {
+        "description": "Contrast adjustment (-1.0 to 1.0). Default: 0.0.",
+        "type": "number"
+      },
+      "saturation": {
+        "description": "Saturation adjustment (-1.0 to 1.0). Default: 0.0.",
+        "type": "number"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "brightness",
+      "contrast",
+      "saturation"
+    ],
+    "source_file": "enhance-video-colors.py",
+    "category_path": "enhancement_effects"
+  },
+  "chromakey_basic": {
+    "tool_name": "chromakey_basic",
+    "app_name": "video_processor",
+    "module_path": "tools.video_processor.enhancement_effects.chromakey-basic",
+    "description": "Apply basic chroma key (green/blue screen) effect to video.",
+    "args": {
+      "fileInput": {
+        "description": "Input video file with green/blue screen.",
+        "type": "array"
+      },
+      "keyColor": {
+        "description": "Color to key out (hex code or color name). Default: '#00FF00'.",
+        "type": "string",
+        "default": "#00FF00"
+      },
+      "similarity": {
+        "description": "Color similarity threshold (0.0-1.0). Default: 0.4.",
+        "type": "number",
+        "default": 0.4
+      },
+      "backgroundImage": {
+        "description": "Optional background image to replace keyed color.",
+        "type": "array",
+        "default": null
+      }
+    },
+    "required_args": [
+      "fileInput"
+    ],
+    "source_file": "chromakey-basic.py",
+    "category_path": "enhancement_effects"
+  },
+  "rotate_video": {
+    "tool_name": "rotate_video",
+    "app_name": "video_processor",
+    "module_path": "tools.video_processor.basic_transforms.rotate-video",
+    "description": "Rotate or flip the video.",
+    "args": {
+      "fileInput": {
+        "description": "Input video file to rotate or flip.",
+        "type": "array"
+      },
+      "rotationAngle": {
+        "description": "Rotation angle in degrees (90, 180, 270). Default: 90.",
+        "type": "integer"
+      },
+      "flipHorizontal": {
+        "description": "Flip video horizontally. Default: false.",
+        "type": "boolean"
+      },
+      "flipVertical": {
+        "description": "Flip video vertically. Default: false.",
+        "type": "boolean"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "rotationAngle",
+      "flipHorizontal",
+      "flipVertical"
+    ],
+    "source_file": "rotate-video.py",
+    "category_path": "basic_transforms"
+  },
+  "framerate_video": {
+    "tool_name": "framerate_video",
+    "app_name": "video_processor",
+    "module_path": "tools.video_processor.basic_transforms.framerate-video",
+    "description": "Convert video to different frame rate.",
+    "args": {
+      "fileInput": {
+        "description": "Input video file to process.",
+        "type": "array"
+      },
+      "targetFps": {
+        "description": "Target frames per second (e.g., 24, 30, 60).",
+        "type": "number"
+      },
+      "interpolationMethod": {
+        "description": "Method to use for frame interpolation. Options: 'DUPLICATE', 'BLEND'. Default: 'BLEND'.",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "targetFps",
+      "interpolationMethod"
+    ],
+    "source_file": "framerate-video.py",
+    "category_path": "basic_transforms"
+  },
+  "resize_video": {
+    "tool_name": "resize_video",
+    "app_name": "video_processor",
+    "module_path": "tools.video_processor.basic_transforms.resize-video",
+    "description": "Resize video dimensions while optionally maintaining aspect ratio.",
+    "args": {
+      "fileInput": {
+        "description": "Input video file to resize.",
+        "type": "array"
+      },
+      "width": {
+        "description": "Target width in pixels.",
+        "type": "integer"
+      },
+      "height": {
+        "description": "Target height in pixels.",
+        "type": "integer"
+      },
+      "preserveAspectRatio": {
+        "description": "Whether to maintain original aspect ratio. Default: true.",
+        "type": "boolean"
+      },
+      "resizeMethod": {
+        "description": "Method to use when resizing. Options: 'SCALE', 'CROP', 'LETTERBOX', 'STRETCH'. Default: 'SCALE'.",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "width",
+      "height",
+      "preserveAspectRatio",
+      "resizeMethod"
+    ],
+    "source_file": "resize-video.py",
+    "category_path": "basic_transforms"
+  },
+  "convert_video_files": {
+    "tool_name": "convert_video_files",
+    "app_name": "video_processor",
+    "module_path": "tools.video_processor.basic_transforms.convert-video-files",
+    "description": "Convert video between different formats while preserving quality.",
+    "args": {
+      "fileInput": {
+        "description": "Input file to be operated.",
+        "type": "array"
+      },
+      "targetFormat": {
+        "description": "Target video format for conversion. Options: MP4, AVI, MOV, MKV, FLV.",
+        "type": "string"
+      },
+      "codec": {
+        "description": "Video codec to use for encoding. Options: H264, H265, VP9, MPEG4. Default: H264.",
+        "type": "string"
+      },
+      "bitrate": {
+        "description": "Target bitrate in kbps. Default: 2000.",
+        "type": "integer"
+      },
+      "preserveAudio": {
+        "description": "Whether to preserve audio in output video. Default: true.",
+        "type": "boolean"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "targetFormat",
+      "codec",
+      "bitrate",
+      "preserveAudio"
+    ],
+    "source_file": "convert-video-files.py",
+    "category_path": "basic_transforms"
+  },
+  "merge_video": {
+    "tool_name": "merge_video",
+    "app_name": "video_processor",
+    "module_path": "tools.video_processor.basic_transforms.merge-video",
+    "description": "Combine multiple video files into a single video.",
+    "args": {
+      "fileInput": {
+        "description": "Input files to be operated.",
+        "type": "array"
+      },
+      "transitionType": {
+        "description": "Type of transition between videos. Options: 'NONE', 'FADE', 'CROSSFADE'. Default: 'NONE'.",
+        "type": "string"
+      },
+      "transitionDuration": {
+        "description": "Duration of transition in seconds. Default: 1.0.",
+        "type": "number"
+      },
+      "outputFormat": {
+        "description": "Format of output video. Options: 'MP4', 'AVI', 'MOV', 'WEBM', 'MKV'. Default: 'MP4'.",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "transitionType",
+      "transitionDuration",
+      "outputFormat"
+    ],
+    "source_file": "merge-video.py",
+    "category_path": "basic_transforms"
+  },
+  "trim_video": {
+    "tool_name": "trim_video",
+    "app_name": "video_processor",
+    "module_path": "tools.video_processor.basic_transforms.trim-video",
+    "description": "Cut out a segment of video between specified start and end times.",
+    "args": {
+      "fileInput": {
+        "description": "Input video file to trim.",
+        "type": "array"
+      },
+      "startTime": {
+        "description": "Start time in seconds.",
+        "type": "number"
+      },
+      "endTime": {
+        "description": "End time in seconds.",
+        "type": "number"
+      },
+      "preserveAudio": {
+        "description": "Whether to preserve audio in trimmed segment. Default: true.",
+        "type": "boolean"
+      },
+      "outputFormat": {
+        "description": "Format of output video. Options: MP4, AVI, MOV, WEBM, MKV. Default: MP4.",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "startTime",
+      "endTime",
+      "preserveAudio",
+      "outputFormat"
+    ],
+    "source_file": "trim-video.py",
+    "category_path": "basic_transforms"
+  },
+  "split_video": {
+    "tool_name": "split_video",
+    "app_name": "video_processor",
+    "module_path": "tools.video_processor.basic_transforms.split-video",
+    "description": "Split a video into multiple segments of equal duration.",
+    "args": {
+      "fileInput": {
+        "description": "Input video file to split.",
+        "type": "array"
+      },
+      "segmentDuration": {
+        "description": "Duration of each segment in seconds.",
+        "type": "number"
+      },
+      "overlapDuration": {
+        "description": "Overlap between segments in seconds. Default: 0.0.",
+        "type": "number"
+      },
+      "outputFormat": {
+        "description": "Format of output segments. Options: 'MP4', 'AVI', 'MOV', 'WEBM', 'MKV'. Default: 'MP4'.",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "segmentDuration",
+      "overlapDuration",
+      "outputFormat"
+    ],
+    "source_file": "split-video.py",
+    "category_path": "basic_transforms"
+  },
+  "splitscreen_video": {
+    "tool_name": "splitscreen_video",
+    "app_name": "video_processor",
+    "module_path": "tools.video_processor.advanced_editing.splitscreen-video",
+    "description": "Create split-screen composition with multiple videos.",
+    "args": {
+      "fileInputs": {
+        "description": "Input files to be operated.",
+        "type": "array"
+      },
+      "layout": {
+        "description": "Split-screen layout configuration. Options: 'HORIZONTAL_2', 'VERTICAL_2', 'QUAD'. Default: 'HORIZONTAL_2'.",
+        "type": "string",
+        "default": "HORIZONTAL_2"
+      },
+      "borderWidth": {
+        "description": "Width of borders between videos in pixels. Default: 2.",
+        "type": "integer",
+        "default": 2
+      },
+      "borderColor": {
+        "description": "Color of borders (hex code or color name). Default: 'black'.",
+        "type": "string",
+        "default": "black"
+      }
+    },
+    "required_args": [
+      "fileInputs"
+    ],
+    "source_file": "splitscreen-video.py",
+    "category_path": "advanced_editing"
+  },
+  "create_video_pictureinpicture": {
+    "tool_name": "create_video_pictureinpicture",
+    "app_name": "video_processor",
+    "module_path": "tools.video_processor.advanced_editing.create-video-pictureinpicture",
+    "description": "Create picture-in-picture effect with two videos.",
+    "args": {
+      "mainVideo": {
+        "description": "Main (background) video file.",
+        "type": "array"
+      },
+      "pipVideo": {
+        "description": "Picture-in-picture (overlay) video file.",
+        "type": "array"
+      },
+      "pipPosition": {
+        "description": "Position of the PiP video. Options: TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT, CENTER. Default: BOTTOM_RIGHT.",
+        "type": "string"
+      },
+      "pipSize": {
+        "description": "Size of PiP as fraction of main video (0.1-0.5). Default: 0.25.",
+        "type": "number"
+      },
+      "startTime": {
+        "description": "Start time in seconds for PiP effect. Default: 0.0.",
+        "type": "number"
+      },
+      "endTime": {
+        "description": "End time in seconds for PiP effect (0 means end of video). Default: 0.0.",
+        "type": "number"
+      }
+    },
+    "required_args": [
+      "mainVideo",
+      "pipVideo",
+      "pipPosition",
+      "pipSize",
+      "startTime",
+      "endTime"
+    ],
+    "source_file": "create-video-pictureinpicture.py",
+    "category_path": "advanced_editing"
+  },
+  "add_video_text": {
+    "tool_name": "add_video_text",
+    "app_name": "video_processor",
+    "module_path": "tools.video_processor.advanced_editing.add-video-text",
+    "description": "Add text overlay or subtitles to a video.",
+    "args": {
+      "fileInput": {
+        "description": "Input video file to process.",
+        "type": "array"
+      },
+      "text": {
+        "description": "Text content to display.",
+        "type": "string"
+      },
+      "startTime": {
+        "description": "Start time in seconds for text display. Default: 0.0.",
+        "type": "number"
+      },
+      "endTime": {
+        "description": "End time in seconds for text display (0 means end of video). Default: 0.0.",
+        "type": "number"
+      },
+      "fontName": {
+        "description": "Font to use for text. Default: 'Arial'.",
+        "type": "string"
+      },
+      "fontSize": {
+        "description": "Font size in points. Default: 32.",
+        "type": "integer"
+      },
+      "textColor": {
+        "description": "Color of text (hex code or color name). Default: 'white'.",
+        "type": "string"
+      },
+      "position": {
+        "description": "Position of text overlay. Options: 'TOP', 'BOTTOM', 'CENTER', 'CUSTOM'. Default: 'BOTTOM'.",
+        "type": "string"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "text",
+      "startTime",
+      "endTime",
+      "fontName",
+      "fontSize",
+      "textColor",
+      "position"
+    ],
+    "source_file": "add-video-text.py",
+    "category_path": "advanced_editing"
+  },
+  "reverse_video": {
+    "tool_name": "reverse_video",
+    "app_name": "video_processor",
+    "module_path": "tools.video_processor.advanced_editing.reverse-video",
+    "description": "Create a reversed version of the video.",
+    "args": {
+      "fileInput": {
+        "description": "Input video file to reverse.",
+        "type": "array"
+      },
+      "reverseAudio": {
+        "description": "Whether to reverse audio too. Default: true.",
+        "type": "boolean"
+      }
+    },
+    "required_args": [
+      "fileInput",
+      "reverseAudio"
+    ],
+    "source_file": "reverse-video.py",
+    "category_path": "advanced_editing"
+  }
+}

@@ -1,0 +1,1326 @@
+{
+    "ImageProcessor": {
+        "BasicTransforms": {
+            "/api/v1/basic/resize/resize-proportionally": {
+                "method": "POST",
+                "description": "Resize image while maintaining proportional scaling.",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input image file to be resized proportionally."
+                    },
+                    {
+                        "name": "width",
+                        "type": "integer",
+                        "required": true,
+                        "description": "Target width in pixels for proportional resize."
+                    },
+                    {
+                        "name": "height",
+                        "type": "integer",
+                        "required": true,
+                        "description": "Target height in pixels for proportional resize."
+                    },
+                    {
+                        "name": "resizeMode",
+                        "type": "string",
+                        "required": false,
+                        "description": "Resize algorithm to apply during image scaling.",
+                        "enum": [
+                            "SCALE",
+                            "CROP",
+                            "FILL",
+                            "LETTERBOX",
+                            "STRETCH",
+                            "SMART_RESIZE"
+                        ],
+                        "defaultValue": "SCALE"
+                    },
+                    {
+                        "name": "preserveAspectRatio",
+                        "type": "boolean",
+                        "required": false,
+                        "description": "Option to maintain original image aspect ratio during resize.",
+                        "defaultValue": true
+                    }
+                ]
+            },
+            "/api/v1/basic/resize/resize-by-percentage": {
+                "method": "POST",
+                "description": "Resize image by percentage scaling.",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input image file to be percentage resized."
+                    },
+                    {
+                        "name": "percentage",
+                        "type": "number",
+                        "required": true,
+                        "description": "Percentage scale factor (between 10 and 500).",
+                        "minimum": 10,
+                        "maximum": 500
+                    },
+                    {
+                        "name": "resizeMode",
+                        "type": "string",
+                        "required": false,
+                        "description": "Resize scaling strategy.",
+                        "enum": [
+                            "SCALE",
+                            "CROP",
+                            "SMART_RESIZE"
+                        ],
+                        "defaultValue": "SCALE"
+                    }
+                ]
+            },
+            "/api/v1/basic/resize/resize-to-exact-dimensions": {
+                "method": "POST",
+                "description": "Resize image to exact pixel dimensions.",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input image file for exact resize."
+                    },
+                    {
+                        "name": "width",
+                        "type": "integer",
+                        "required": true,
+                        "description": "Exact target width in pixels."
+                    },
+                    {
+                        "name": "height",
+                        "type": "integer",
+                        "required": true,
+                        "description": "Exact target height in pixels."
+                    },
+                    {
+                        "name": "fitMode",
+                        "type": "string",
+                        "required": false,
+                        "description": "Strategy for fitting image to exact dimensions.",
+                        "enum": [
+                            "STRETCH",
+                            "CROP_CENTER",
+                            "CROP_TOP_LEFT",
+                            "CROP_BOTTOM_RIGHT",
+                            "LETTERBOX"
+                        ],
+                        "defaultValue": "STRETCH"
+                    }
+                ]
+            },
+            "/api/v1/basic/crop/crop-rectangular": {
+                "method": "POST",
+                "description": "Standard rectangular image cropping.",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input image file to be cropped."
+                    },
+                    {
+                        "name": "x",
+                        "type": "integer",
+                        "required": true,
+                        "description": "X-coordinate of the crop start point.",
+                        "minimum": 0
+                    },
+                    {
+                        "name": "y",
+                        "type": "integer",
+                        "required": true,
+                        "description": "Y-coordinate of the crop start point.",
+                        "minimum": 0
+                    },
+                    {
+                        "name": "width",
+                        "type": "integer",
+                        "required": true,
+                        "description": "Width of the crop area.",
+                        "minimum": 1
+                    },
+                    {
+                        "name": "height",
+                        "type": "integer",
+                        "required": true,
+                        "description": "Height of the crop area.",
+                        "minimum": 1
+                    }
+                ]
+            },
+            "/api/v1/basic/crop/crop-to-aspect-ratio": {
+                "method": "POST",
+                "description": "Crop image to a specific aspect ratio.",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input image file to be cropped."
+                    },
+                    {
+                        "name": "aspectRatio",
+                        "type": "string",
+                        "required": true,
+                        "description": "Desired aspect ratio.",
+                        "enum": [
+                            "1:1",
+                            "4:3",
+                            "16:9",
+                            "3:2",
+                            "2:3",
+                            "9:16"
+                        ]
+                    },
+                    {
+                        "name": "cropPosition",
+                        "type": "string",
+                        "required": false,
+                        "description": "Position of crop area.",
+                        "enum": [
+                            "CENTER",
+                            "TOP",
+                            "BOTTOM",
+                            "LEFT",
+                            "RIGHT",
+                            "TOP_LEFT",
+                            "TOP_RIGHT",
+                            "BOTTOM_LEFT",
+                            "BOTTOM_RIGHT"
+                        ],
+                        "defaultValue": "CENTER"
+                    }
+                ]
+            },
+            "/api/v1/basic/crop/crop-circular": {
+                "method": "POST",
+                "description": "Circular/Elliptical image cropping.",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input image file for circular crop."
+                    },
+                    {
+                        "name": "diameter",
+                        "type": "integer",
+                        "required": true,
+                        "description": "Diameter of circular crop.",
+                        "minimum": 1
+                    },
+                    {
+                        "name": "cropPosition",
+                        "type": "string",
+                        "required": false,
+                        "description": "Position of circular crop.",
+                        "enum": [
+                            "CENTER",
+                            "TOP",
+                            "BOTTOM",
+                            "LEFT",
+                            "RIGHT"
+                        ],
+                        "defaultValue": "CENTER"
+                    },
+                    {
+                        "name": "backgroundColor",
+                        "type": "string",
+                        "required": false,
+                        "description": "Background color for circular crop. Support transparent or #FFFFFF format color value.",
+                        "defaultValue": "transparent"
+                    }
+                ]
+            },
+            "/api/v1/basic/rotate/rotate-standard": {
+                "method": "POST",
+                "description": "Standard image rotation.",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input image file to be rotated."
+                    },
+                    {
+                        "name": "angle",
+                        "type": "number",
+                        "required": true,
+                        "description": "Rotation angle in degrees.",
+                        "minimum": -360,
+                        "maximum": 360
+                    },
+                    {
+                        "name": "backgroundColor",
+                        "type": "string",
+                        "required": false,
+                        "description": "Background color for rotated areas.",
+                        "defaultValue": "transparent"
+                    }
+                ]
+            },
+            "/api/v1/basic/rotate/rotate-precisely": {
+                "method": "POST",
+                "description": "Precise image rotation with advanced interpolation.",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input image file for precise rotation."
+                    },
+                    {
+                        "name": "angle",
+                        "type": "number",
+                        "required": true,
+                        "description": "Rotation angle in degrees.",
+                        "minimum": -360,
+                        "maximum": 360
+                    },
+                    {
+                        "name": "interpolationMethod",
+                        "type": "string",
+                        "required": false,
+                        "description": "Interpolation method for rotation.",
+                        "enum": [
+                            "NEAREST",
+                            "BILINEAR",
+                            "BICUBIC",
+                            "LANCZOS"
+                        ],
+                        "defaultValue": "BICUBIC"
+                    },
+                    {
+                        "name": "expandImage",
+                        "type": "boolean",
+                        "required": false,
+                        "description": "Expand image to fit rotated content.",
+                        "defaultValue": false
+                    }
+                ]
+            },
+            "/api/v1/basic/rotate/apply-preset-rotation": {
+                "method": "POST",
+                "description": "Preset angle rotations.",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input image file for preset rotation."
+                    },
+                    {
+                        "name": "rotation",
+                        "type": "string",
+                        "required": true,
+                        "description": "Preset rotation direction.",
+                        "enum": [
+                            "90_CLOCKWISE",
+                            "90_COUNTERCLOCKWISE",
+                            "180_DEGREES",
+                            "FLIP_HORIZONTAL",
+                            "FLIP_VERTICAL"
+                        ]
+                    }
+                ]
+            },
+            "/api/v1/basic/rotate/apply-perspective-transform": {
+                "method": "POST",
+                "description": "Advanced perspective transformation.",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input image file for perspective transformation."
+                    },
+                    {
+                        "name": "top_left_x",
+                        "type": "number",
+                        "required": true,
+                        "description": "Top-left corner x coordinate."
+                    },
+                    {
+                        "name": "top_left_y",
+                        "type": "number",
+                        "required": true,
+                        "description": "Top-left corner y coordinate."
+                    },
+                    {
+                        "name": "top_right_x",
+                        "type": "number",
+                        "required": true,
+                        "description": "Top-right corner x coordinate."
+                    },
+                    {
+                        "name": "top_right_y",
+                        "type": "number",
+                        "required": true,
+                        "description": "Top-right corner y coordinate."
+                    },
+                    {
+                        "name": "bottom_right_x",
+                        "type": "number",
+                        "required": true,
+                        "description": "Bottom-right corner x coordinate."
+                    },
+                    {
+                        "name": "bottom_right_y",
+                        "type": "number",
+                        "required": true,
+                        "description": "Bottom-right corner y coordinate."
+                    },
+                    {
+                        "name": "bottom_left_x",
+                        "type": "number",
+                        "required": true,
+                        "description": "Bottom-left corner x coordinate."
+                    },
+                    {
+                        "name": "bottom_left_y",
+                        "type": "number",
+                        "required": true,
+                        "description": "Bottom-left corner y coordinate."
+                    },
+                    {
+                        "name": "outputWidth",
+                        "type": "integer",
+                        "required": false,
+                        "description": "Output image width.",
+                        "minimum": 1
+                    },
+                    {
+                        "name": "outputHeight",
+                        "type": "integer",
+                        "required": false,
+                        "description": "Output image height.",
+                        "minimum": 1
+                    }
+                ]
+            }
+        },
+        "GeometricTransforms": {
+            "/api/v1/geometric/apply-skew": {
+                "method": "POST",
+                "description": "Image skew/shear transformation.",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input image file to be skewed."
+                    },
+                    {
+                        "name": "xShear",
+                        "type": "number",
+                        "required": false,
+                        "description": "Horizontal shear factor.",
+                        "minimum": -2,
+                        "maximum": 2,
+                        "defaultValue": 0
+                    },
+                    {
+                        "name": "yShear",
+                        "type": "number",
+                        "required": false,
+                        "description": "Vertical shear factor.",
+                        "minimum": -2,
+                        "maximum": 2,
+                        "defaultValue": 0
+                    },
+                    {
+                        "name": "interpolationMethod",
+                        "type": "string",
+                        "required": false,
+                        "description": "Interpolation method for transformation.",
+                        "enum": [
+                            "NEAREST",
+                            "BILINEAR",
+                            "BICUBIC"
+                        ],
+                        "defaultValue": "BILINEAR"
+                    }
+                ]
+            },
+            "/api/v1/geometric/apply-perspective-transform": {
+                "method": "POST",
+                "description": "Advanced perspective transformation.",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input image for perspective transformation."
+                    },
+                    {
+                        "name": "top_left_x",
+                        "type": "number",
+                        "required": true,
+                        "description": "Top-left corner x coordinate."
+                    },
+                    {
+                        "name": "top_left_y",
+                        "type": "number",
+                        "required": true,
+                        "description": "Top-left corner y coordinate."
+                    },
+                    {
+                        "name": "top_right_x",
+                        "type": "number",
+                        "required": true,
+                        "description": "Top-right corner x coordinate."
+                    },
+                    {
+                        "name": "top_right_y",
+                        "type": "number",
+                        "required": true,
+                        "description": "Top-right corner y coordinate."
+                    },
+                    {
+                        "name": "bottom_right_x",
+                        "type": "number",
+                        "required": true,
+                        "description": "Bottom-right corner x coordinate."
+                    },
+                    {
+                        "name": "bottom_right_y",
+                        "type": "number",
+                        "required": true,
+                        "description": "Bottom-right corner y coordinate."
+                    },
+                    {
+                        "name": "bottom_left_x",
+                        "type": "number",
+                        "required": true,
+                        "description": "Bottom-left corner x coordinate."
+                    },
+                    {
+                        "name": "bottom_left_y",
+                        "type": "number",
+                        "required": true,
+                        "description": "Bottom-left corner y coordinate."
+                    }
+                ]
+            },
+            "/api/v1/geometric/mirror-image": {
+                "method": "POST",
+                "description": "Image mirroring and reflection.",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input image file to be mirrored."
+                    },
+                    {
+                        "name": "mirrorAxis",
+                        "type": "string",
+                        "required": true,
+                        "description": "Axis of mirroring.",
+                        "enum": [
+                            "VERTICAL",
+                            "HORIZONTAL",
+                            "DIAGONAL_TOP_LEFT",
+                            "DIAGONAL_TOP_RIGHT"
+                        ]
+                    }
+                ]
+            },
+            "/api/v1/geometric/apply-distortion": {
+                "method": "POST",
+                "description": "Complex image distortion.",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input image for distortion."
+                    },
+                    {
+                        "name": "distortionType",
+                        "type": "string",
+                        "required": true,
+                        "description": "Type of image distortion.",
+                        "enum": [
+                            "WAVE",
+                            "RIPPLE",
+                            "SPHERIZE",
+                            "PINCH",
+                            "TWIRL"
+                        ]
+                    },
+                    {
+                        "name": "intensity",
+                        "type": "number",
+                        "required": false,
+                        "description": "Distortion intensity.",
+                        "minimum": 0,
+                        "maximum": 1,
+                        "defaultValue": 0.5
+                    }
+                ]
+            }
+        },
+        "ColorTransforms": {
+            "/api/v1/color/adjust-brightness": {
+                "method": "POST",
+                "description": "Precise image brightness adjustment",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input image for brightness modification"
+                    },
+                    {
+                        "name": "brightnessLevel",
+                        "type": "number",
+                        "required": true,
+                        "description": "Brightness scaling factor",
+                        "minimum": 0,
+                        "maximum": 2,
+                        "defaultValue": 1
+                    }
+                ]
+            },
+            "/api/v1/color/enhance-contrast": {
+                "method": "POST",
+                "description": "Advanced image contrast enhancement",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input image for contrast adjustment"
+                    },
+                    {
+                        "name": "contrastLevel",
+                        "type": "number",
+                        "required": true,
+                        "description": "Contrast modification factor",
+                        "minimum": 0,
+                        "maximum": 2,
+                        "defaultValue": 1
+                    }
+                ]
+            },
+            "/api/v1/color/adjust-saturation": {
+                "method": "POST",
+                "description": "Color saturation manipulation",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input image for saturation transformation"
+                    },
+                    {
+                        "name": "saturationLevel",
+                        "type": "number",
+                        "required": true,
+                        "description": "Saturation intensity adjustment",
+                        "minimum": 0,
+                        "maximum": 2,
+                        "defaultValue": 1
+                    }
+                ]
+            },
+            "/api/v1/color/rotate-hue": {
+                "method": "POST",
+                "description": "Precise hue rotation",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input image for hue transformation"
+                    },
+                    {
+                        "name": "hueAngle",
+                        "type": "number",
+                        "required": true,
+                        "description": "Color hue rotation angle",
+                        "minimum": 0,
+                        "maximum": 360
+                    }
+                ]
+            },
+            "/api/v1/color/adjust-temperature": {
+                "method": "POST",
+                "description": "Color temperature fine-tuning",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input image for temperature adjustment"
+                    },
+                    {
+                        "name": "temperatureLevel",
+                        "type": "number",
+                        "required": true,
+                        "description": "Thermal color balance shift",
+                        "minimum": -1,
+                        "maximum": 1,
+                        "defaultValue": 0
+                    }
+                ]
+            },
+            "/api/v1/color/invert-colors": {
+                "method": "POST",
+                "description": "Advanced color inversion",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input image for color inversion"
+                    },
+                    {
+                        "name": "channelMode",
+                        "type": "string",
+                        "required": false,
+                        "description": "Color channel inversion strategy",
+                        "enum": [
+                            "RGB",
+                            "GRAYSCALE",
+                            "INDIVIDUAL_CHANNELS"
+                        ],
+                        "defaultValue": "RGB"
+                    }
+                ]
+            },
+            "/api/v1/color/apply-color-tint": {
+                "method": "POST",
+                "description": "Artistic color tinting",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input image for color tinting"
+                    },
+                    {
+                        "name": "tintColor",
+                        "type": "string",
+                        "required": true,
+                        "description": "Hexadecimal color code for tinting",
+                        "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+                    },
+                    {
+                        "name": "intensity",
+                        "type": "number",
+                        "required": false,
+                        "description": "Tinting color intensity",
+                        "minimum": 0,
+                        "maximum": 1,
+                        "defaultValue": 0.5
+                    }
+                ]
+            }
+        },
+        "CompositeTransforms": {
+            "/api/v1/composite/blend-images": {
+                "method": "POST",
+                "description": "Advanced image blending techniques",
+                "parameters": [
+                    {
+                        "name": "baseImage",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Primary image for blending process"
+                    },
+                    {
+                        "name": "overlayImage",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Secondary image to blend with base"
+                    },
+                    {
+                        "name": "blendMode",
+                        "type": "string",
+                        "required": false,
+                        "description": "Image blending algorithm selection",
+                        "enum": [
+                            "NORMAL",
+                            "MULTIPLY",
+                            "SCREEN",
+                            "OVERLAY",
+                            "DARKEN",
+                            "LIGHTEN",
+                            "COLOR_DODGE",
+                            "COLOR_BURN",
+                            "HARD_LIGHT",
+                            "SOFT_LIGHT",
+                            "DIFFERENCE",
+                            "EXCLUSION"
+                        ],
+                        "defaultValue": "NORMAL"
+                    },
+                    {
+                        "name": "opacity",
+                        "type": "number",
+                        "required": false,
+                        "description": "Overlay image transparency level",
+                        "minimum": 0,
+                        "maximum": 1,
+                        "defaultValue": 0.5
+                    }
+                ]
+            },
+            "/api/v1/composite/apply-overlay": {
+                "method": "POST",
+                "description": "Flexible image watermarking and overlay",
+                "parameters": [
+                    {
+                        "name": "baseImage",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Background image for overlay"
+                    },
+                    {
+                        "name": "overlayImage",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Watermark or overlay image"
+                    },
+                    {
+                        "name": "position",
+                        "type": "string",
+                        "required": false,
+                        "description": "Predefined overlay positioning",
+                        "enum": [
+                            "TOP_LEFT",
+                            "TOP_RIGHT",
+                            "BOTTOM_LEFT",
+                            "BOTTOM_RIGHT",
+                            "CENTER",
+                            "CUSTOM"
+                        ],
+                        "defaultValue": "CENTER"
+                    },
+                    {
+                        "name": "customX",
+                        "type": "number",
+                        "required": false,
+                        "description": "Custom X coordinate for overlay positioning"
+                    },
+                    {
+                        "name": "customY",
+                        "type": "number",
+                        "required": false,
+                        "description": "Custom Y coordinate for overlay positioning"
+                    }
+                ]
+            },
+            "/api/v1/composite/merge-multiple-images": {
+                "method": "POST",
+                "description": "Multi-image composition techniques",
+                "parameters": [
+                    {
+                        "name": "images",
+                        "type": "array",
+                        "required": true,
+                        "description": "Collection of images for merging",
+                        "items": {
+                            "type": "string($binary)"
+                        },
+                        "minItems": 2,
+                        "maxItems": 10
+                    },
+                    {
+                        "name": "mergeMode",
+                        "type": "string",
+                        "required": false,
+                        "description": "Image merging configuration",
+                        "enum": [
+                            "HORIZONTAL",
+                            "VERTICAL",
+                            "GRID",
+                            "STACK"
+                        ],
+                        "defaultValue": "HORIZONTAL"
+                    },
+                    {
+                        "name": "spacing",
+                        "type": "integer",
+                        "required": false,
+                        "description": "Interval between merged images",
+                        "minimum": 0,
+                        "maximum": 100,
+                        "defaultValue": 0
+                    }
+                ]
+            },
+            "/api/v1/composite/extract-color-channels": {
+                "method": "POST",
+                "description": "Detailed color channel extraction",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Source image for channel decomposition"
+                    },
+                    {
+                        "name": "channelMode",
+                        "type": "string",
+                        "required": false,
+                        "description": "Channel separation methodology",
+                        "enum": [
+                            "RGB",
+                            "RGBA",
+                            "HSV",
+                            "CMYK"
+                        ],
+                        "defaultValue": "RGB"
+                    }
+                ]
+            }
+        },
+        "FilterTransforms": {
+            "/api/v1/filter/apply-classic-filter": {
+                "method": "POST",
+                "description": "Classic photographic filter effects",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input image for filter application"
+                    },
+                    {
+                        "name": "filterType",
+                        "type": "string",
+                        "required": true,
+                        "description": "Classic filter style",
+                        "enum": [
+                            "SEPIA",
+                            "NOIR",
+                            "VINTAGE",
+                            "POLAROID",
+                            "AGED_FILM",
+                            "SOFT_FOCUS",
+                            "CROSS_PROCESS"
+                        ]
+                    },
+                    {
+                        "name": "intensity",
+                        "type": "number",
+                        "required": false,
+                        "description": "Filter effect strength",
+                        "minimum": 0,
+                        "maximum": 1,
+                        "defaultValue": 0.7
+                    }
+                ]
+            },
+            "/api/v1/filter/apply-artistic-filter": {
+                "method": "POST",
+                "description": "Artistic and creative filter effects",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input image for artistic filter"
+                    },
+                    {
+                        "name": "filterType",
+                        "type": "string",
+                        "required": true,
+                        "description": "Artistic filter style",
+                        "enum": [
+                            "WATERCOLOR",
+                            "PENCIL_SKETCH",
+                            "COMIC_BOOK",
+                            "MOSAIC",
+                            "POINTILLISM",
+                            "CUBIST",
+                            "GLITCH"
+                        ]
+                    },
+                    {
+                        "name": "detailLevel",
+                        "type": "string",
+                        "required": false,
+                        "description": "Artistic effect detail level",
+                        "enum": [
+                            "LOW",
+                            "MEDIUM",
+                            "HIGH"
+                        ],
+                        "defaultValue": "MEDIUM"
+                    }
+                ]
+            },
+            "/api/v1/filter/detect-edges": {
+                "method": "POST",
+                "description": "Advanced edge detection and tracing",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input image for edge detection"
+                    },
+                    {
+                        "name": "edgeAlgorithm",
+                        "type": "string",
+                        "required": false,
+                        "description": "Edge detection method",
+                        "enum": [
+                            "SOBEL",
+                            "CANNY",
+                            "LAPLACIAN",
+                            "PREWITT",
+                            "ROBERTS"
+                        ],
+                        "defaultValue": "CANNY"
+                    },
+                    {
+                        "name": "edgeColor",
+                        "type": "string",
+                        "required": false,
+                        "description": "Color of detected edges",
+                        "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$",
+                        "defaultValue": "#000000"
+                    }
+                ]
+            },
+            "/api/v1/filter/apply-convolution": {
+                "method": "POST",
+                "description": "Advanced image convolution filters",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input image for convolution"
+                    },
+                    {
+                        "name": "kernelType",
+                        "type": "string",
+                        "required": true,
+                        "description": "Convolution kernel type",
+                        "enum": [
+                            "SHARPEN",
+                            "BLUR",
+                            "EDGE_ENHANCE",
+                            "EMBOSS",
+                            "GAUSSIAN_BLUR",
+                            "MOTION_BLUR"
+                        ]
+                    },
+                    {
+                        "name": "kernelSize",
+                        "type": "integer",
+                        "required": false,
+                        "description": "Size of convolution kernel",
+                        "enum": [
+                            3,
+                            5,
+                            7
+                        ],
+                        "defaultValue": 3
+                    }
+                ]
+            },
+            "/api/v1/filter/add-noise-effect": {
+                "method": "POST",
+                "description": "Noise and grain effect filters",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input image for noise application"
+                    },
+                    {
+                        "name": "noiseType",
+                        "type": "string",
+                        "required": false,
+                        "description": "Type of noise effect",
+                        "enum": [
+                            "GAUSSIAN",
+                            "SALT_PEPPER",
+                            "FILM_GRAIN",
+                            "DIGITAL_NOISE",
+                            "MONOCHROME_GRAIN"
+                        ],
+                        "defaultValue": "GAUSSIAN"
+                    },
+                    {
+                        "name": "noiseIntensity",
+                        "type": "number",
+                        "required": false,
+                        "description": "Noise effect strength",
+                        "minimum": 0,
+                        "maximum": 1,
+                        "defaultValue": 0.3
+                    }
+                ]
+            }
+        },
+        "MetadataTransforms": {
+            "/api/v1/metadata/extract-exif-data": {
+                "method": "POST",
+                "description": "Read detailed image EXIF metadata",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input image for EXIF metadata extraction"
+                    },
+                    {
+                        "name": "detailLevel",
+                        "type": "string",
+                        "required": false,
+                        "description": "Depth of metadata extraction",
+                        "enum": [
+                            "BASIC",
+                            "STANDARD",
+                            "COMPREHENSIVE"
+                        ],
+                        "defaultValue": "STANDARD"
+                    }
+                ]
+            },
+            "/api/v1/metadata/update-exif-data": {
+                "method": "POST",
+                "description": "Modify or add EXIF metadata",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input image to modify metadata"
+                    },
+                    {
+                        "name": "artist",
+                        "type": "string",
+                        "required": false,
+                        "description": "Artist name to add to EXIF metadata"
+                    },
+                    {
+                        "name": "copyright",
+                        "type": "string",
+                        "required": false,
+                        "description": "Copyright information to add to EXIF metadata"
+                    },
+                    {
+                        "name": "dateTime",
+                        "type": "string",
+                        "required": false,
+                        "description": "Date and time to add to EXIF metadata (format: YYYY:MM:DD HH:MM:SS)"
+                    },
+                    {
+                        "name": "imageDescription",
+                        "type": "string",
+                        "required": false,
+                        "description": "Image description to add to EXIF metadata"
+                    },
+                    {
+                        "name": "gpsLatitude",
+                        "type": "number",
+                        "required": false,
+                        "description": "GPS latitude coordinates"
+                    },
+                    {
+                        "name": "gpsLongitude",
+                        "type": "number",
+                        "required": false,
+                        "description": "GPS longitude coordinates"
+                    }
+                ]
+            },
+            "/api/v1/metadata/add-watermark": {
+                "method": "POST",
+                "description": "Add digital watermark to image",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input image to add watermark"
+                    },
+                    {
+                        "name": "watermarkType",
+                        "type": "string",
+                        "required": true,
+                        "description": "Type of watermark",
+                        "enum": [
+                            "TEXT",
+                            "IMAGE",
+                            "COPYRIGHT",
+                            "DIGITAL_SIGNATURE"
+                        ]
+                    },
+                    {
+                        "name": "watermarkText",
+                        "type": "string",
+                        "required": false,
+                        "description": "Text to use in the watermark"
+                    },
+                    {
+                        "name": "fontFamily",
+                        "type": "string",
+                        "required": false,
+                        "description": "Font family for text watermark",
+                        "defaultValue": "Arial"
+                    },
+                    {
+                        "name": "fontSize",
+                        "type": "number",
+                        "required": false,
+                        "description": "Font size for text watermark",
+                        "defaultValue": 36
+                    },
+                    {
+                        "name": "watermarkColor",
+                        "type": "string",
+                        "required": false,
+                        "description": "Color for the watermark (hex format)",
+                        "defaultValue": "#FFFFFF"
+                    },
+                    {
+                        "name": "opacity",
+                        "type": "number",
+                        "required": false,
+                        "description": "Opacity level for watermark (0.0-1.0)",
+                        "minimum": 0,
+                        "maximum": 1,
+                        "defaultValue": 0.7
+                    },
+                    {
+                        "name": "placement",
+                        "type": "string",
+                        "required": false,
+                        "description": "Watermark positioning",
+                        "enum": [
+                            "TOP_LEFT",
+                            "TOP_RIGHT",
+                            "BOTTOM_LEFT",
+                            "BOTTOM_RIGHT",
+                            "CENTER"
+                        ],
+                        "defaultValue": "BOTTOM_RIGHT"
+                    }
+                ]
+            },
+            "/api/v1/metadata/apply-copyright-protection": {
+                "method": "POST",
+                "description": "Advanced copyright protection for images",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input image for copyright protection"
+                    },
+                    {
+                        "name": "protectionLevel",
+                        "type": "string",
+                        "required": false,
+                        "description": "Copyright protection intensity",
+                        "enum": [
+                            "LIGHT",
+                            "MODERATE",
+                            "AGGRESSIVE"
+                        ],
+                        "defaultValue": "MODERATE"
+                    },
+                    {
+                        "name": "protectionMethodsList",
+                        "type": "string",
+                        "required": false,
+                        "description": "Comma-separated list of protection techniques (VISIBLE_WATERMARK,INVISIBLE_WATERMARK,DIGITAL_SIGNATURE,METADATA_TRACKING,PIXEL_NOISE)"
+                    },
+                    {
+                        "name": "useVisibleWatermark",
+                        "type": "boolean",
+                        "required": false,
+                        "description": "Apply visible watermark protection",
+                        "defaultValue": false
+                    },
+                    {
+                        "name": "useInvisibleWatermark",
+                        "type": "boolean",
+                        "required": false,
+                        "description": "Apply invisible watermark protection",
+                        "defaultValue": false
+                    },
+                    {
+                        "name": "useDigitalSignature",
+                        "type": "boolean",
+                        "required": false,
+                        "description": "Apply digital signature protection",
+                        "defaultValue": false
+                    },
+                    {
+                        "name": "useMetadataTracking",
+                        "type": "boolean",
+                        "required": false,
+                        "description": "Apply metadata tracking protection",
+                        "defaultValue": false
+                    },
+                    {
+                        "name": "usePixelNoise",
+                        "type": "boolean",
+                        "required": false,
+                        "description": "Apply pixel noise protection",
+                        "defaultValue": false
+                    }
+                ]
+            },
+            "/api/v1/metadata/convert-image-format": {
+                "method": "POST",
+                "description": "Convert image format with metadata preservation",
+                "parameters": [
+                    {
+                        "name": "fileInput",
+                        "type": "string($binary)",
+                        "required": true,
+                        "description": "Input image to convert"
+                    },
+                    {
+                        "name": "targetFormat",
+                        "type": "string",
+                        "required": true,
+                        "description": "Target image format",
+                        "enum": [
+                            "JPEG",
+                            "PNG",
+                            "WEBP",
+                            "TIFF",
+                            "BMP",
+                            "AVIF"
+                        ]
+                    },
+                    {
+                        "name": "metadataHandling",
+                        "type": "string",
+                        "required": false,
+                        "description": "How to handle metadata during conversion",
+                        "enum": [
+                            "PRESERVE",
+                            "STRIP",
+                            "MINIMAL"
+                        ],
+                        "defaultValue": "PRESERVE"
+                    }
+                ]
+            }
+        }
+    }
+}

@@ -1,0 +1,1596 @@
+{
+    "llm": {
+        "model_name": "gpt-4.1-2025-04-14",
+        "openai_api_base": "<your_openai_api_base>/v1",
+        "openai_api_key": "<your_openai_api_key>",
+        "temperature": 0,
+        "max_retries": 5,
+        "timeout": 150,
+        "structured_output": {
+            "method": "json_schema",
+            "fallback_method": "function_calling",
+            "strict": true,
+            "supported_models": [
+                "gpt-4o-mini",
+                "gpt-4o-mini-2024-07-18",
+                "gpt-4o-2024-08-06",
+                "gpt-4o-2024-11-20",
+                "gpt-4o",
+                "gpt-4-turbo",
+                "gpt-4-turbo-2024-04-09",
+                "gpt-4.1-2025-04-14",
+                "o3-mini-2025-01-31",
+                "o3-2025-04-16"
+            ]
+        },
+        "cost_map": {
+            "gpt-4o-mini-2024-07-18": {
+                "prompt_price": "0.15",
+                "completion_price": "0.60"
+            },
+            "gpt-4o-2024-11-20": {
+                "prompt_price": "2.5",
+                "completion_price": "10"
+            },
+            "gpt-4o-2024-08-06": {
+                "prompt_price": "2.5",
+                "completion_price": "10"
+            },
+            "gpt-4.1-2025-04-14": {
+                "prompt_price": "2",
+                "completion_price": "8"
+            },
+            "o3-mini-2025-01-31": {
+                "prompt_price": "1.1",
+                "completion_price": "4.4"
+            }
+        }
+    },
+    "tool_warehouse": {
+        "embedding_model_base_url": "<your_embedding_model_base_url>/v1",
+        "embedding_model_api_key": "<your_embedding_model_api_key>",
+        "embedding_model_name": "text-embedding-ada-002"
+    },
+    "simulation": {
+        "enable_transfer_simulation": true,
+        "bandwidth_mbps": 10.0
+    },
+    "urls": {
+        "user": {
+            "host": "0,0,0,0",
+            "port": 8003,
+            "url": "http://0.0.0.0:8000"
+        },
+        "server": {
+            "host": "0,0,0,0",
+            "port": 8001,
+            "url": "http://0.0.0.0:8001"
+        },
+        "router": {
+            "port": 8558
+        }
+    },
+    "pod_finder": {
+        "prometheus_base_url": "<your_prometheus_url>",
+        "prometheus_endpoint": "/api/v1/query",
+        "namespace": "tool-env",
+        "server_label_key": "label_app",
+        "server_label_value": "server-backend",
+        "app_label_key": "label_app",
+        "server_port_key": "label_port",
+        "server_port_value_default": 8001
+    },
+    "langgraph": {
+        "executor_node": {
+            "max_loop": 100,
+            "sleep_time": 0.5,
+            "failure_wait_time": 5,
+            "total_time": 180
+        },
+        "retriever_node": {
+            "top_k": 5
+        },
+        "recursion_limit": 22
+    },
+    "backend": {
+        "user": {
+            "timeout": 180
+        },
+        "server": {
+            "timeout": 300
+        }
+    },
+    "pod_apis": {
+        "stirling-pdf": {
+            "filter": {
+                "filter-page-size": {
+                    "endpoint": "/api/v1/filter/filter-page-size",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "filter-page-rotation": {
+                    "endpoint": "/api/v1/filter/filter-page-rotation",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "filter-page-count": {
+                    "endpoint": "/api/v1/filter/filter-page-count",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "filter-file-size": {
+                    "endpoint": "/api/v1/filter/filter-file-size",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "filter-contains-text": {
+                    "endpoint": "/api/v1/filter/filter-contains-text",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "filter-contains-image": {
+                    "endpoint": "/api/v1/filter/filter-contains-image",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                }
+            },
+            "security": {
+                "sanitize-pdf": {
+                    "endpoint": "/api/v1/security/sanitize-pdf",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "remove-password": {
+                    "endpoint": "/api/v1/security/remove-password",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "remove-cert-sign": {
+                    "endpoint": "/api/v1/security/remove-cert-sign",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "get-info-on-pdf": {
+                    "endpoint": "/api/v1/security/get-info-on-pdf",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "auto-redact": {
+                    "endpoint": "/api/v1/security/auto-redact",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "add-password": {
+                    "endpoint": "/api/v1/security/add-password",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                }
+            },
+            "misc": {
+                "update-metadata": {
+                    "endpoint": "/api/v1/misc/update-metadata",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "show-javascript": {
+                    "endpoint": "/api/v1/misc/show-javascript",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "repair": {
+                    "endpoint": "/api/v1/misc/repair",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "remove-blanks": {
+                    "endpoint": "/api/v1/misc/remove-blanks",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "flatten": {
+                    "endpoint": "/api/v1/misc/flatten",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "extract-images": {
+                    "endpoint": "/api/v1/misc/extract-images",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "extract-image-scans": {
+                    "endpoint": "/api/v1/misc/extract-image-scans",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "compress-pdf": {
+                    "endpoint": "/api/v1/misc/compress-pdf",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "auto-split-pdf": {
+                    "endpoint": "/api/v1/misc/auto-split-pdf",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "auto-rename": {
+                    "endpoint": "/api/v1/misc/auto-rename",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "add-stamp": {
+                    "endpoint": "/api/v1/misc/add-stamp",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "add-page-numbers": {
+                    "endpoint": "/api/v1/misc/add-page-numbers",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "add-image": {
+                    "endpoint": "/api/v1/misc/add-image",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                }
+            },
+            "general": {
+                "split-pdf-by-sections": {
+                    "endpoint": "/api/v1/general/split-pdf-by-sections",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "split-pages": {
+                    "endpoint": "/api/v1/general/split-pages",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "split-by-size-or-count": {
+                    "endpoint": "/api/v1/general/split-by-size-or-count",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "scale-pages": {
+                    "endpoint": "/api/v1/general/scale-pages",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "rotate-pdf": {
+                    "endpoint": "/api/v1/general/rotate-pdf",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "remove-pages": {
+                    "endpoint": "/api/v1/general/remove-pages",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "remove-image-pdf": {
+                    "endpoint": "/api/v1/general/remove-image-pdf",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "rearrange-pages": {
+                    "endpoint": "/api/v1/general/rearrange-pages",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "pdf-to-single-page": {
+                    "endpoint": "/api/v1/general/pdf-to-single-page",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "overlay-pdfs": {
+                    "endpoint": "/api/v1/general/overlay-pdfs",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "multi-page-layout": {
+                    "endpoint": "/api/v1/general/multi-page-layout",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "merge-pdfs": {
+                    "endpoint": "/api/v1/general/merge-pdfs",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "crop": {
+                    "endpoint": "/api/v1/general/crop",
+                    "app": "stirling-pdf-service",
+                    "type": "pod",
+                    "method": "POST"
+                }
+            }
+        },
+        "image_processor": {
+            "basic_transforms": {
+                "resize-proportionally": {
+                    "endpoint": "/api/v1/basic/resize/resize-proportionally",
+                    "app": "image-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "resize-by-percentage": {
+                    "endpoint": "/api/v1/basic/resize/resize-by-percentage",
+                    "app": "image-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "resize-to-exact-dimensions": {
+                    "endpoint": "/api/v1/basic/resize/resize-to-exact-dimensions",
+                    "app": "image-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "crop-rectangular": {
+                    "endpoint": "/api/v1/basic/crop/crop-rectangular",
+                    "app": "image-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "crop-to-aspect-ratio": {
+                    "endpoint": "/api/v1/basic/crop/crop-to-aspect-ratio",
+                    "app": "image-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "crop-circular": {
+                    "endpoint": "/api/v1/basic/crop/crop-circular",
+                    "app": "image-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "rotate-standard": {
+                    "endpoint": "/api/v1/basic/rotate/rotate-standard",
+                    "app": "image-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "rotate-precisely": {
+                    "endpoint": "/api/v1/basic/rotate/rotate-precisely",
+                    "app": "image-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "apply-preset-rotation": {
+                    "endpoint": "/api/v1/basic/rotate/apply-preset-rotation",
+                    "app": "image-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "apply-perspective-transform": {
+                    "endpoint": "/api/v1/basic/rotate/apply-perspective-transform",
+                    "app": "image-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                }
+            },
+            "geometric_transforms": {
+                "apply-skew": {
+                    "endpoint": "/api/v1/geometric/apply-skew",
+                    "app": "image-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "apply-perspective-transform": {
+                    "endpoint": "/api/v1/geometric/apply-perspective-transform",
+                    "app": "image-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "mirror-image": {
+                    "endpoint": "/api/v1/geometric/mirror-image",
+                    "app": "image-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "apply-distortion": {
+                    "endpoint": "/api/v1/geometric/apply-distortion",
+                    "app": "image-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                }
+            },
+            "color_transforms": {
+                "adjust-brightness": {
+                    "endpoint": "/api/v1/color/adjust-brightness",
+                    "app": "image-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "enhance-contrast": {
+                    "endpoint": "/api/v1/color/enhance-contrast",
+                    "app": "image-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "adjust-saturation": {
+                    "endpoint": "/api/v1/color/adjust-saturation",
+                    "app": "image-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "rotate-hue": {
+                    "endpoint": "/api/v1/color/rotate-hue",
+                    "app": "image-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "adjust-temperature": {
+                    "endpoint": "/api/v1/color/adjust-temperature",
+                    "app": "image-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "invert-colors": {
+                    "endpoint": "/api/v1/color/invert-colors",
+                    "app": "image-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "apply-color-tint": {
+                    "endpoint": "/api/v1/color/apply-color-tint",
+                    "app": "image-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                }
+            },
+            "composite_transforms": {
+                "blend-images": {
+                    "endpoint": "/api/v1/composite/blend-images",
+                    "app": "image-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "apply-overlay": {
+                    "endpoint": "/api/v1/composite/apply-overlay",
+                    "app": "image-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "merge-multiple-images": {
+                    "endpoint": "/api/v1/composite/merge-multiple-images",
+                    "app": "image-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "extract-color-channels": {
+                    "endpoint": "/api/v1/composite/extract-color-channels",
+                    "app": "image-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                }
+            },
+            "filter_transforms": {
+                "apply-classic-filter": {
+                    "endpoint": "/api/v1/filter/apply-classic-filter",
+                    "app": "image-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "apply-artistic-filter": {
+                    "endpoint": "/api/v1/filter/apply-artistic-filter",
+                    "app": "image-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "detect-edges": {
+                    "endpoint": "/api/v1/filter/detect-edges",
+                    "app": "image-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "apply-convolution": {
+                    "endpoint": "/api/v1/filter/apply-convolution",
+                    "app": "image-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "add-noise-effect": {
+                    "endpoint": "/api/v1/filter/add-noise-effect",
+                    "app": "image-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                }
+            },
+            "metadata_transforms": {
+                "extract-exif-data": {
+                    "endpoint": "/api/v1/metadata/extract-exif-data",
+                    "app": "image-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "update-exif-data": {
+                    "endpoint": "/api/v1/metadata/update-exif-data",
+                    "app": "image-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "add-watermark": {
+                    "endpoint": "/api/v1/metadata/add-watermark",
+                    "app": "image-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "apply-copyright-protection": {
+                    "endpoint": "/api/v1/metadata/apply-copyright-protection",
+                    "app": "image-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "convert-image-format": {
+                    "endpoint": "/api/v1/metadata/convert-image-format",
+                    "app": "image-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                }
+            }
+        },
+        "video-processor": {
+            "basic_transforms": {
+                "convert-video-files": {
+                    "endpoint": "/api/v1/video/convert-video-files",
+                    "app": "video-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "resize-video": {
+                    "endpoint": "/api/v1/video/resize-video",
+                    "app": "video-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "trim-video": {
+                    "endpoint": "/api/v1/video/trim-video",
+                    "app": "video-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "merge-video": {
+                    "endpoint": "/api/v1/video/merge-video",
+                    "app": "video-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "rotate-video": {
+                    "endpoint": "/api/v1/video/rotate-video",
+                    "app": "video-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "framerate-video": {
+                    "endpoint": "/api/v1/video/framerate-video",
+                    "app": "video-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "split-video": {
+                    "endpoint": "/api/v1/video/split-video",
+                    "app": "video-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                }
+            },
+            "audio_manipulation": {
+                "extract-audio-track": {
+                    "endpoint": "/api/v1/video/extract-audio-track",
+                    "app": "video-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "replace-audio-track": {
+                    "endpoint": "/api/v1/video/replace-audio-track",
+                    "app": "video-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "adjust-audio-volume": {
+                    "endpoint": "/api/v1/video/adjust-audio-volume",
+                    "app": "video-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "add-background-music": {
+                    "endpoint": "/api/v1/video/add-background-music",
+                    "app": "video-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "fade-audio": {
+                    "endpoint": "/api/v1/video/fade-audio",
+                    "app": "video-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                }
+            },
+            "enhancement_effects": {
+                "enhance-video-colors": {
+                    "endpoint": "/api/v1/video/enhance-video-colors",
+                    "app": "video-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "apply-video-filter": {
+                    "endpoint": "/api/v1/video/apply-video-filter",
+                    "app": "video-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "add-video-watermark": {
+                    "endpoint": "/api/v1/video/add-video-watermark",
+                    "app": "video-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "adjust-video-speed": {
+                    "endpoint": "/api/v1/video/adjust-video-speed",
+                    "app": "video-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "chromakey-basic": {
+                    "endpoint": "/api/v1/video/chromakey-basic",
+                    "app": "video-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                }
+            },
+            "advanced_editing": {
+                "add-video-text": {
+                    "endpoint": "/api/v1/video/add-video-text",
+                    "app": "video-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "create-video-pictureinpicture": {
+                    "endpoint": "/api/v1/video/create-video-pictureinpicture",
+                    "app": "video-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "reverse-video": {
+                    "endpoint": "/api/v1/video/reverse-video",
+                    "app": "video-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "splitscreen-video": {
+                    "endpoint": "/api/v1/video/splitscreen-video",
+                    "app": "video-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                }
+            },
+            "compression_optimization": {
+                "compress-video": {
+                    "endpoint": "/api/v1/video/compress-video",
+                    "app": "video-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "optimize-video-streaming": {
+                    "endpoint": "/api/v1/video/optimize-video-streaming",
+                    "app": "video-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "optimize-video-device": {
+                    "endpoint": "/api/v1/video/optimize-video-device",
+                    "app": "video-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                }
+            },
+            "analysis_extraction": {
+                "extract-video-frames": {
+                    "endpoint": "/api/v1/video/extract-video-frames",
+                    "app": "video-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "create-video-thumbnail": {
+                    "endpoint": "/api/v1/video/create-video-thumbnail",
+                    "app": "video-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "extract-video-info": {
+                    "endpoint": "/api/v1/video/extract-video-info",
+                    "app": "video-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "detect-video-scenes-basic": {
+                    "endpoint": "/api/v1/video/detect-video-scenes-basic",
+                    "app": "video-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                }
+            }
+        },
+        "audio_processor": {
+            "core_processing": {
+                "convert-audio-files": {
+                    "endpoint": "/api/v1/core/convert-audio-files",
+                    "app": "audio-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "trim-audio": {
+                    "endpoint": "/api/v1/core/edit/trim-audio",
+                    "app": "audio-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "merge-audio-files": {
+                    "endpoint": "/api/v1/core/edit/merge-audio-files",
+                    "app": "audio-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "split-audio": {
+                    "endpoint": "/api/v1/core/segment/split-audio",
+                    "app": "audio-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "normalize-volume": {
+                    "endpoint": "/api/v1/core/normalize/normalize-volume",
+                    "app": "audio-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "convert-channels": {
+                    "endpoint": "/api/v1/core/channel/convert-channels",
+                    "app": "audio-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "optimize-compression": {
+                    "endpoint": "/api/v1/core/compress/optimize-compression",
+                    "app": "audio-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                }
+            },
+            "effects_enhancements": {
+                "denoise-audio": {
+                    "endpoint": "/api/v1/effects/denoise-audio",
+                    "app": "audio-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "apply-reverb": {
+                    "endpoint": "/api/v1/effects/apply-reverb",
+                    "app": "audio-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "shift-pitch": {
+                    "endpoint": "/api/v1/effects/shift-pitch",
+                    "app": "audio-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "change-tempo": {
+                    "endpoint": "/api/v1/effects/change-tempo",
+                    "app": "audio-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "apply-fade": {
+                    "endpoint": "/api/v1/effects/apply-fade",
+                    "app": "audio-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "remove-silence": {
+                    "endpoint": "/api/v1/effects/silence/remove-silence",
+                    "app": "audio-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "apply-equalizer": {
+                    "endpoint": "/api/v1/effects/apply-equalizer",
+                    "app": "audio-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                }
+            },
+            "metadata_visualization": {
+                "read-metadata": {
+                    "endpoint": "/api/v1/metadata/read-metadata",
+                    "app": "audio-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "edit-metadata": {
+                    "endpoint": "/api/v1/metadata/edit-metadata",
+                    "app": "audio-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "generate-waveform": {
+                    "endpoint": "/api/v1/visualization/generate-waveform",
+                    "app": "audio-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                }
+            }
+        },
+        "text-processor": {
+            "code_formater": {
+                "format-python-code": {
+                    "endpoint": "/api/v1/text/format/format-python-code",
+                    "app": "text-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "format-cpp-code": {
+                    "endpoint": "/api/v1/text/format/format-cpp-code",
+                    "app": "text-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "format-java-code": {
+                    "endpoint": "/api/v1/text/format/format-java-code",
+                    "app": "text-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "format-json-code": {
+                    "endpoint": "/api/v1/text/format/format-json-code",
+                    "app": "text-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "format-javascript-code": {
+                    "endpoint": "/api/v1/text/format/format-javascript-code",
+                    "app": "text-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "format-md-code": {
+                    "endpoint": "/api/v1/text/format/format-MD-code",
+                    "app": "text-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "format-html-code": {
+                    "endpoint": "/api/v1/text/format/format-HTML-code",
+                    "app": "text-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                }
+            },
+            "code_analyzer": {
+                "analyze-python-code": {
+                    "endpoint": "/api/v1/text/analyze/analyze-python-code",
+                    "app": "text-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "analyze-cpp-code": {
+                    "endpoint": "/api/v1/text/analyze/analyze-cpp-code",
+                    "app": "text-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "analyze-json-code": {
+                    "endpoint": "/api/v1/text/analyze/analyze-json-code",
+                    "app": "text-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "analyze-javascript-code": {
+                    "endpoint": "/api/v1/text/analyze/analyze-javascript-code",
+                    "app": "text-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "analyze-md-code": {
+                    "endpoint": "/api/v1/text/analyze/analyze-md-code",
+                    "app": "text-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "analyze-html-code": {
+                    "endpoint": "/api/v1/text/analyze/analyze-html-code",
+                    "app": "text-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                }
+            },
+            "text-processor-service": {
+                "standardize-text-file": {
+                    "endpoint": "/api/v1/text/text_process/standardize-text-file",
+                    "app": "text-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "convert-text-encoding": {
+                    "endpoint": "/api/v1/text/text_process/convert-text-encoding",
+                    "app": "text-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                },
+                "normalize-text-indentation": {
+                    "endpoint": "/api/v1/text/text_process/normalize-text-indentation",
+                    "app": "text-processor-service",
+                    "type": "pod",
+                    "method": "POST"
+                }
+            }
+        }
+    },
+    "direct_apis": {
+        "stirling-pdf": {
+            "filter": {
+                "filter-page-size": {
+                    "endpoint": "http://localhost:8080/api/v1/filter/filter-page-size",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "filter-page-rotation": {
+                    "endpoint": "http://localhost:8080/api/v1/filter/filter-page-rotation",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "filter-page-count": {
+                    "endpoint": "http://localhost:8080/api/v1/filter/filter-page-count",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "filter-file-size": {
+                    "endpoint": "http://localhost:8080/api/v1/filter/filter-file-size",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "filter-contains-text": {
+                    "endpoint": "http://localhost:8080/api/v1/filter/filter-contains-text",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "filter-contains-image": {
+                    "endpoint": "http://localhost:8080/api/v1/filter/filter-contains-image",
+                    "type": "direct",
+                    "method": "POST"
+                }
+            },
+            "security": {
+                "sanitize-pdf": {
+                    "endpoint": "http://localhost:8080/api/v1/security/sanitize-pdf",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "remove-password": {
+                    "endpoint": "http://localhost:8080/api/v1/security/remove-password",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "remove-cert-sign": {
+                    "endpoint": "http://localhost:8080/api/v1/security/remove-cert-sign",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "get-info-on-pdf": {
+                    "endpoint": "http://localhost:8080/api/v1/security/get-info-on-pdf",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "auto-redact": {
+                    "endpoint": "http://localhost:8080/api/v1/security/auto-redact",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "add-password": {
+                    "endpoint": "http://localhost:8080/api/v1/security/add-password",
+                    "type": "direct",
+                    "method": "POST"
+                }
+            },
+            "misc": {
+                "update-metadata": {
+                    "endpoint": "http://localhost:8080/api/v1/misc/update-metadata",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "show-javascript": {
+                    "endpoint": "http://localhost:8080/api/v1/misc/show-javascript",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "repair": {
+                    "endpoint": "http://localhost:8080/api/v1/misc/repair",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "remove-blanks": {
+                    "endpoint": "http://localhost:8080/api/v1/misc/remove-blanks",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "flatten": {
+                    "endpoint": "http://localhost:8080/api/v1/misc/flatten",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "extract-images": {
+                    "endpoint": "http://localhost:8080/api/v1/misc/extract-images",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "extract-image-scans": {
+                    "endpoint": "http://localhost:8080/api/v1/misc/extract-image-scans",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "compress-pdf": {
+                    "endpoint": "http://localhost:8080/api/v1/misc/compress-pdf",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "auto-split-pdf": {
+                    "endpoint": "http://localhost:8080/api/v1/misc/auto-split-pdf",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "auto-rename": {
+                    "endpoint": "http://localhost:8080/api/v1/misc/auto-rename",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "add-stamp": {
+                    "endpoint": "http://localhost:8080/api/v1/misc/add-stamp",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "add-page-numbers": {
+                    "endpoint": "http://localhost:8080/api/v1/misc/add-page-numbers",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "add-image": {
+                    "endpoint": "http://localhost:8080/api/v1/misc/add-image",
+                    "type": "direct",
+                    "method": "POST"
+                }
+            },
+            "general": {
+                "split-pdf-by-sections": {
+                    "endpoint": "http://localhost:8080/api/v1/general/split-pdf-by-sections",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "split-pages": {
+                    "endpoint": "http://localhost:8080/api/v1/general/split-pages",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "split-by-size-or-count": {
+                    "endpoint": "http://localhost:8080/api/v1/general/split-by-size-or-count",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "scale-pages": {
+                    "endpoint": "http://localhost:8080/api/v1/general/scale-pages",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "rotate-pdf": {
+                    "endpoint": "http://localhost:8080/api/v1/general/rotate-pdf",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "remove-pages": {
+                    "endpoint": "http://localhost:8080/api/v1/general/remove-pages",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "remove-image-pdf": {
+                    "endpoint": "http://localhost:8080/api/v1/general/remove-image-pdf",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "rearrange-pages": {
+                    "endpoint": "http://localhost:8080/api/v1/general/rearrange-pages",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "pdf-to-single-page": {
+                    "endpoint": "http://localhost:8080/api/v1/general/pdf-to-single-page",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "overlay-pdfs": {
+                    "endpoint": "http://localhost:8080/api/v1/general/overlay-pdfs",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "multi-page-layout": {
+                    "endpoint": "http://localhost:8080/api/v1/general/multi-page-layout",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "merge-pdfs": {
+                    "endpoint": "http://localhost:8080/api/v1/general/merge-pdfs",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "crop": {
+                    "endpoint": "http://localhost:8080/api/v1/general/crop",
+                    "type": "direct",
+                    "method": "POST"
+                }
+            }
+        },
+        "image_processor": {
+            "basic_transforms": {
+                "resize-proportionally": {
+                    "endpoint": "http://localhost:8006/api/v1/basic/resize/resize-proportionally",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "resize-by-percentage": {
+                    "endpoint": "http://localhost:8006/api/v1/basic/resize/resize-by-percentage",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "resize-to-exact-dimensions": {
+                    "endpoint": "http://localhost:8006/api/v1/basic/resize/resize-to-exact-dimensions",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "crop-rectangular": {
+                    "endpoint": "http://localhost:8006/api/v1/basic/crop/crop-rectangular",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "crop-to-aspect-ratio": {
+                    "endpoint": "http://localhost:8006/api/v1/basic/crop/crop-to-aspect-ratio",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "crop-circular": {
+                    "endpoint": "http://localhost:8006/api/v1/basic/crop/crop-circular",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "rotate-standard": {
+                    "endpoint": "http://localhost:8006/api/v1/basic/rotate/rotate-standard",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "rotate-precisely": {
+                    "endpoint": "http://localhost:8006/api/v1/basic/rotate/rotate-precisely",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "apply-preset-rotation": {
+                    "endpoint": "http://localhost:8006/api/v1/basic/rotate/apply-preset-rotation",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "apply-perspective-transform": {
+                    "endpoint": "http://localhost:8006/api/v1/basic/rotate/apply-perspective-transform",
+                    "type": "direct",
+                    "method": "POST"
+                }
+            },
+            "geometric_transforms": {
+                "apply-skew": {
+                    "endpoint": "http://localhost:8006/api/v1/geometric/apply-skew",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "mirror-image": {
+                    "endpoint": "http://localhost:8006/api/v1/geometric/mirror-image",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "apply-distortion": {
+                    "endpoint": "http://localhost:8006/api/v1/geometric/apply-distortion",
+                    "type": "direct",
+                    "method": "POST"
+                }
+            },
+            "color_transforms": {
+                "adjust-brightness": {
+                    "endpoint": "http://localhost:8006/api/v1/color/adjust-brightness",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "enhance-contrast": {
+                    "endpoint": "http://localhost:8006/api/v1/color/enhance-contrast",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "adjust-saturation": {
+                    "endpoint": "http://localhost:8006/api/v1/color/adjust-saturation",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "rotate-hue": {
+                    "endpoint": "http://localhost:8006/api/v1/color/rotate-hue",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "adjust-temperature": {
+                    "endpoint": "http://localhost:8006/api/v1/color/adjust-temperature",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "invert-colors": {
+                    "endpoint": "http://localhost:8006/api/v1/color/invert-colors",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "apply-color-tint": {
+                    "endpoint": "http://localhost:8006/api/v1/color/apply-color-tint",
+                    "type": "direct",
+                    "method": "POST"
+                }
+            },
+            "composite_transforms": {
+                "blend-images": {
+                    "endpoint": "http://localhost:8006/api/v1/composite/blend-images",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "apply-overlay": {
+                    "endpoint": "http://localhost:8006/api/v1/composite/apply-overlay",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "merge-multiple-images": {
+                    "endpoint": "http://localhost:8006/api/v1/composite/merge-multiple-images",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "extract-color-channels": {
+                    "endpoint": "http://localhost:8006/api/v1/composite/extract-color-channels",
+                    "type": "direct",
+                    "method": "POST"
+                }
+            },
+            "filter_transforms": {
+                "apply-classic-filter": {
+                    "endpoint": "http://localhost:8006/api/v1/filter/apply-classic-filter",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "apply-artistic-filter": {
+                    "endpoint": "http://localhost:8006/api/v1/filter/apply-artistic-filter",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "detect-edges": {
+                    "endpoint": "http://localhost:8006/api/v1/filter/detect-edges",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "apply-convolution": {
+                    "endpoint": "http://localhost:8006/api/v1/filter/apply-convolution",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "add-noise-effect": {
+                    "endpoint": "http://localhost:8006/api/v1/filter/add-noise-effect",
+                    "type": "direct",
+                    "method": "POST"
+                }
+            },
+            "metadata_transforms": {
+                "extract-exif-data": {
+                    "endpoint": "http://localhost:8006/api/v1/metadata/extract-exif-data",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "update-exif-data": {
+                    "endpoint": "http://localhost:8006/api/v1/metadata/update-exif-data",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "add-watermark": {
+                    "endpoint": "http://localhost:8006/api/v1/metadata/add-watermark",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "apply-copyright-protection": {
+                    "endpoint": "http://localhost:8006/api/v1/metadata/apply-copyright-protection",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "convert-image-format": {
+                    "endpoint": "http://localhost:8006/api/v1/metadata/convert-image-format",
+                    "type": "direct",
+                    "method": "POST"
+                }
+            }
+        },
+        "video-processor": {
+            "basic_transforms": {
+                "convert-video-files": {
+                    "endpoint": "http://localhost:8008/api/v1/video/convert-video-files",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "resize-video": {
+                    "endpoint": "http://localhost:8008/api/v1/video/resize-video",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "trim-video": {
+                    "endpoint": "http://localhost:8008/api/v1/video/trim-video",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "merge-video": {
+                    "endpoint": "http://localhost:8008/api/v1/video/merge-video",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "rotate-video": {
+                    "endpoint": "http://localhost:8008/api/v1/video/rotate-video",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "framerate-video": {
+                    "endpoint": "http://localhost:8008/api/v1/video/framerate-video",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "split-video": {
+                    "endpoint": "http://localhost:8008/api/v1/video/split-video",
+                    "type": "direct",
+                    "method": "POST"
+                }
+            },
+            "audio_manipulation": {
+                "extract-audio-track": {
+                    "endpoint": "http://localhost:8008/api/v1/video/extract-audio-track",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "replace-audio-track": {
+                    "endpoint": "http://localhost:8008/api/v1/video/replace-audio-track",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "adjust-audio-volume": {
+                    "endpoint": "http://localhost:8008/api/v1/video/adjust-audio-volume",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "add-background-music": {
+                    "endpoint": "http://localhost:8008/api/v1/video/add-background-music",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "fade-audio": {
+                    "endpoint": "http://localhost:8008/api/v1/video/fade-audio",
+                    "type": "direct",
+                    "method": "POST"
+                }
+            },
+            "enhancement_effects": {
+                "enhance-video-colors": {
+                    "endpoint": "http://localhost:8008/api/v1/video/enhance-video-colors",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "apply-video-filter": {
+                    "endpoint": "http://localhost:8008/api/v1/video/apply-video-filter",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "add-video-watermark": {
+                    "endpoint": "http://localhost:8008/api/v1/video/add-video-watermark",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "adjust-video-speed": {
+                    "endpoint": "http://localhost:8008/api/v1/video/adjust-video-speed",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "chromakey-basic": {
+                    "endpoint": "http://localhost:8008/api/v1/video/chromakey-basic",
+                    "type": "direct",
+                    "method": "POST"
+                }
+            },
+            "advanced_editing": {
+                "add-video-text": {
+                    "endpoint": "http://localhost:8008/api/v1/video/add-video-text",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "create-video-pictureinpicture": {
+                    "endpoint": "http://localhost:8008/api/v1/video/create-video-pictureinpicture",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "reverse-video": {
+                    "endpoint": "http://localhost:8008/api/v1/video/reverse-video",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "splitscreen-video": {
+                    "endpoint": "http://localhost:8008/api/v1/video/splitscreen-video",
+                    "type": "direct",
+                    "method": "POST"
+                }
+            },
+            "compression_optimization": {
+                "compress-video": {
+                    "endpoint": "http://localhost:8008/api/v1/video/compress-video",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "optimize-video-streaming": {
+                    "endpoint": "http://localhost:8008/api/v1/video/optimize-video-streaming",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "optimize-video-device": {
+                    "endpoint": "http://localhost:8008/api/v1/video/optimize-video-device",
+                    "type": "direct",
+                    "method": "POST"
+                }
+            },
+            "analysis_extraction": {
+                "extract-video-frames": {
+                    "endpoint": "http://localhost:8008/api/v1/video/extract-video-frames",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "create-video-thumbnail": {
+                    "endpoint": "http://localhost:8008/api/v1/video/create-video-thumbnail",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "extract-video-info": {
+                    "endpoint": "http://localhost:8008/api/v1/video/extract-video-info",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "detect-video-scenes-basic": {
+                    "endpoint": "http://localhost:8008/api/v1/video/detect-video-scenes-basic",
+                    "type": "direct",
+                    "method": "POST"
+                }
+            }
+        },
+        "audio_processor": {
+            "core_processing": {
+                "convert-audio-files": {
+                    "endpoint": "http://localhost:8007/api/v1/core/convert-audio-files",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "trim-audio": {
+                    "endpoint": "http://localhost:8007/api/v1/core/edit/trim-audio",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "merge-audio-files": {
+                    "endpoint": "http://localhost:8007/api/v1/core/edit/merge-audio-files",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "split-audio": {
+                    "endpoint": "http://localhost:8007/api/v1/core/segment/split-audio",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "normalize-volume": {
+                    "endpoint": "http://localhost:8007/api/v1/core/normalize/normalize-volume",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "convert-channels": {
+                    "endpoint": "http://localhost:8007/api/v1/core/channel/convert-channels",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "optimize-compression": {
+                    "endpoint": "http://localhost:8007/api/v1/core/compress/optimize-compression",
+                    "type": "direct",
+                    "method": "POST"
+                }
+            },
+            "effects_enhancements": {
+                "denoise-audio": {
+                    "endpoint": "http://localhost:8007/api/v1/effects/denoise-audio",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "apply-reverb": {
+                    "endpoint": "http://localhost:8007/api/v1/effects/apply-reverb",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "shift-pitch": {
+                    "endpoint": "http://localhost:8007/api/v1/effects/shift-pitch",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "change-tempo": {
+                    "endpoint": "http://localhost:8007/api/v1/effects/change-tempo",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "apply-fade": {
+                    "endpoint": "http://localhost:8007/api/v1/effects/apply-fade",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "remove-silence": {
+                    "endpoint": "http://localhost:8007/api/v1/effects/silence/remove-silence",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "apply-equalizer": {
+                    "endpoint": "http://localhost:8007/api/v1/effects/apply-equalizer",
+                    "type": "direct",
+                    "method": "POST"
+                }
+            },
+            "metadata_visualization": {
+                "read-metadata": {
+                    "endpoint": "http://localhost:8007/api/v1/metadata/read-metadata",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "edit-metadata": {
+                    "endpoint": "http://localhost:8007/api/v1/metadata/edit-metadata",
+                    "type": "direct",
+                    "method": "POST"
+                },
+                "generate-waveform": {
+                    "endpoint": "http://localhost:8007/api/v1/visualization/generate-waveform",
+                    "type": "direct",
+                    "method": "POST"
+                }
+            }
+        }
+    }
+}

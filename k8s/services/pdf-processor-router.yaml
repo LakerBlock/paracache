@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: stirling-pdf-service
+  namespace: tool-env
+  labels:
+    mode: router
+  annotations:
+    service.kubernetes.io/load-balancer-internal: "true"
+spec:
+  type: LoadBalancer
+  selector:
+    app: pdf-processor-with-router
+  ports:
+    - port: 8558
+      targetPort: 8558
+      name: router-port

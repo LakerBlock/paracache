@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: paracache-server
+  namespace: tool-env
+spec:
+  selector:
+    matchLabels:
+      app: server-backend
+  template:
+    metadata:
+      labels:
+        app: server-backend
+        port: "8557"
+    spec:
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  app: server-backend
+              topologyKey: kubernetes.io/hostname
+      containers:
+        - name: paracache-server
+          image: <your-docker-hub>/paracache-server:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8557
+          env:
+            - name: PARACACHE_URLS_SERVER_PORT
+              value: "8557"

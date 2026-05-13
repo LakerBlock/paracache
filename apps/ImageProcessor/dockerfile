@@ -1,0 +1,42 @@
+# Use Python 3.12-slim as the base image  
+FROM swr.cn-north-4.myhuaweicloud.com/ddn-k8s/docker.io/python:3.12-slim
+
+WORKDIR /app  
+
+# Install system dependencies, add libmagic1 for python-magic system dependency + switch to Aliyun Debian source
+RUN set -eux; \
+    \
+    # 1) Remove official .sources file to avoid fallback to deb.debian.org
+    rm -f /etc/apt/sources.list.d/debian.sources; \
+    \
+    # 2) Write new Aliyun sources.list
+    printf "deb https://mirrors.aliyun.com/debian bookworm main contrib non-free non-free-firmware\n\
+deb https://mirrors.aliyun.com/debian bookworm-updates main contrib non-free non-free-firmware\n\
+deb https://mirrors.aliyun.com/debian-security bookworm-security main contrib non-free non-free-firmware\n" \
+        > /etc/apt/sources.list; \
+    \
+    # 3) Update index and install dependencies
+    apt-get update -o Acquire::CompressionTypes::Order::=gz; \
+    apt-get install -y --no-install-recommends \
+        build-essential \
+        libgl1-mesa-glx \
+        libglib2.0-0 \
+        libmagic1; \
+    \
+    # 4) Clean cache to reduce image size
+    rm -rf /var/lib/apt/lists/*
+
+# Copy dependency file  
+COPY requirements.txt .  
+
+# Install Python dependencies  
+RUN pip install -i https://mirrors.aliyun.com/pypi/simple/ --no-cache-dir -r requirements.txt  
+
+# Copy application code  
+COPY . .  
+
+# Expose port  
+EXPOSE 8006  
+
+# Start application  
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8006"]  

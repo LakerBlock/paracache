@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prometheus-config
+  namespace: tool-env
+data:
+  PROMETHEUS_URL: "/api/v1/query"

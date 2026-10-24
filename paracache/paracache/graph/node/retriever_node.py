@@ -33,7 +33,7 @@ def retriever_node(state: SystemState):
                     "tool2": "Justification for tool2"  
                 }  
             }  
-。  
+
 
     Example:  
         >>> state = {  
@@ -49,7 +49,7 @@ def retriever_node(state: SystemState):
         user_input = state.get("user_query", "")
         session_files = state.get("session_files", [])   
         if session_files:  # Check if session_files is not empty
-            files_description = f" Input files include: {', '.join(session_files)}。"  # Generate file description string
+            files_description = f" Input files include: {', '.join(session_files)}."  # Generate file description string
             user_input += files_description  # Add file description to user input
         query = enhance_user_input(user_input)          
 

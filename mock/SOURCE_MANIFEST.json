@@ -1,0 +1,125 @@
+{
+  "created_at_utc": "2026-10-15T14:40:31.739127+00:00",
+  "package": "paracache_mock_experiments_20261015",
+  "source_directory": "/data/code/ref/paracache-main",
+  "git_metadata_present": false,
+  "files": [
+    {
+      "path": "eval/sim/paracache_sim.py",
+      "bytes": 22780,
+      "source_mtime_utc": "2026-10-06T14:41:50.439453+00:00",
+      "sha256": "7826191d5641e0ece25eb6fbeff16ab1b641f8b2149144d020a1f00bab5fd530"
+    },
+    {
+      "path": "eval/sim/run_experiments.py",
+      "bytes": 9197,
+      "source_mtime_utc": "2026-10-06T14:41:50.459889+00:00",
+      "sha256": "61f37c4ab24604a47ff4c6ec089cdf786f9708c52270d9f7e54f287b33209b79"
+    },
+    {
+      "path": "eval/database/data/test_data_easy.json",
+      "bytes": 334345,
+      "source_mtime_utc": "2026-05-13T15:40:21+00:00",
+      "sha256": "7f811bbd37311d2848850a2e034de6ceaff788e883422cd35620e367f7aa7ff7"
+    },
+    {
+      "path": "eval/database/data/test_data_medium.json",
+      "bytes": 599326,
+      "source_mtime_utc": "2026-05-13T15:40:21+00:00",
+      "sha256": "fcc5e6c1e2ed3ddb324eadcf54cca697c437ff8b27850d15f4d605cc5093fbc3"
+    },
+    {
+      "path": "eval/database/data/test_data_hard.json",
+      "bytes": 866966,
+      "source_mtime_utc": "2026-05-13T15:40:21+00:00",
+      "sha256": "c95735f023f6a4e09dec37306e84834091ba6f0be1b6a7c45d6ae79bca7fe822"
+    },
+    {
+      "path": "eval/database/data/test_data_expert.json",
+      "bytes": 1119571,
+      "source_mtime_utc": "2026-05-13T15:40:21+00:00",
+      "sha256": "51b156dc32a94c58fc0791d97eefd2ea60ed5c72199b86620f1410375626a9f1"
+    },
+    {
+      "path": "eval/sim/out/e1_placement.csv",
+      "bytes": 21704,
+      "source_mtime_utc": "2026-10-01T10:28:55.247640+00:00",
+      "sha256": "726e2cf2736cda056367856b56c22711fde40aaba78f65c14b15b6495515cd56"
+    },
+    {
+      "path": "eval/sim/out/e2_cache.csv",
+      "bytes": 39025,
+      "source_mtime_utc": "2026-10-01T10:29:10.061845+00:00",
+      "sha256": "1cbf8cb9586e20056ea040d2eedac0d8f1490958becd20f0f79547b6f90a84fc"
+    },
+    {
+      "path": "eval/sim/out/e3_bandwidth.csv",
+      "bytes": 46442,
+      "source_mtime_utc": "2026-10-01T10:29:27.202901+00:00",
+      "sha256": "62d68a38973ce7f253cba33f456d17f9f2ace583605a756fb92fdd3f163af2bd"
+    },
+    {
+      "path": "eval/sim/out/summary.md",
+      "bytes": 15084,
+      "source_mtime_utc": "2026-10-01T10:29:27.206520+00:00",
+      "sha256": "e385fc8e96521e519b139f221653887ad025d66436b019edb81f36966249f277"
+    },
+    {
+      "path": "eval/sim/out_paper/e1_placement.csv",
+      "bytes": 22381,
+      "source_mtime_utc": "2026-10-06T14:42:01.119773+00:00",
+      "sha256": "89acccc4e836321a443e70cea59d38c751f449110a6d99c72eabda09d8efdb60"
+    },
+    {
+      "path": "eval/sim/out_paper/e2_cache.csv",
+      "bytes": 39140,
+      "source_mtime_utc": "2026-10-06T14:42:15.167614+00:00",
+      "sha256": "31c31778bd2bc32da54da277418e8082266f578790f33b55f242008c8d392472"
+    },
+    {
+      "path": "eval/sim/out_paper/e3_bandwidth.csv",
+      "bytes": 47215,
+      "source_mtime_utc": "2026-10-06T14:42:31.531720+00:00",
+      "sha256": "08e54c8856bb02cd55f14a1c86bb99c5440d8ed517dd02282939954d61b55295"
+    },
+    {
+      "path": "eval/sim/out_paper/summary.md",
+      "bytes": 15167,
+      "source_mtime_utc": "2026-10-06T14:42:31.539194+00:00",
+      "sha256": "dc27172dce38b49b4c101bf311bedba5005743afac9b26bb8275307bd83b53f0"
+    }
+  ],
+  "manuscript_reference": {
+    "name": "tsc_revised.tex",
+    "sha256": "b951d678470c60016809955817ec4792d40555fb37c225f43a8d9fd121cc6d16"
+  },
+  "derived_tables": {
+    "paper_results/cache_comparison.csv": {
+      "source": "eval/sim/out_paper/e2_cache.csv",
+      "filter": {
+        "part": "design",
+        "placement": "k8s_rr",
+        "capacity_mb": "inf",
+        "difficulty": [
+          "all",
+          "expert"
+        ]
+      },
+      "edge_hit_percent": "100 * edge_hit"
+    },
+    "paper_results/bandwidth_speedup.csv": {
+      "source": "eval/sim/out_paper/e3_bandwidth.csv",
+      "filter": {
+        "mode": [
+          "edge_wt_coop",
+          "paracache"
+        ],
+        "difficulty": [
+          "all",
+          "expert"
+        ]
+      },
+      "speedup": "direct.latency_s / target.latency_s at identical link, bandwidth and difficulty"
+    }
+  }
+}

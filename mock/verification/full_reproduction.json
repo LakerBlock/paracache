@@ -1,0 +1,83 @@
+{
+  "started_at_utc": "2026-10-15T14:43:22.362915+00:00",
+  "python": "3.10.12",
+  "platform": "Linux-6.18.15-x86_64-with-glibc2.35",
+  "scope": "all",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "numeric_comparison": {
+    "relative_tolerance": 1e-09,
+    "absolute_tolerance": 1e-10
+  },
+  "source_sha256": {
+    "eval/sim/paracache_sim.py": "7826191d5641e0ece25eb6fbeff16ab1b641f8b2149144d020a1f00bab5fd530",
+    "eval/sim/run_experiments.py": "61f37c4ab24604a47ff4c6ec089cdf786f9708c52270d9f7e54f287b33209b79"
+  },
+  "runs": [
+    {
+      "preset": "paper",
+      "requests_per_seed": 600,
+      "configuration_count": 85,
+      "csv_checks": [
+        {
+          "file": "e1_placement.csv",
+          "matched_rows": 85,
+          "archived_rows": 85,
+          "checked_numeric_values": 1190,
+          "status": "pass"
+        },
+        {
+          "file": "e2_cache.csv",
+          "matched_rows": 140,
+          "archived_rows": 140,
+          "checked_numeric_values": 1960,
+          "status": "pass"
+        },
+        {
+          "file": "e3_bandwidth.csv",
+          "matched_rows": 200,
+          "archived_rows": 200,
+          "checked_numeric_values": 2800,
+          "status": "pass"
+        }
+      ],
+      "summary_byte_identical": true
+    },
+    {
+      "preset": "measured",
+      "requests_per_seed": 600,
+      "configuration_count": 85,
+      "csv_checks": [
+        {
+          "file": "e1_placement.csv",
+          "matched_rows": 85,
+          "archived_rows": 85,
+          "checked_numeric_values": 1190,
+          "status": "pass"
+        },
+        {
+          "file": "e2_cache.csv",
+          "matched_rows": 140,
+          "archived_rows": 140,
+          "checked_numeric_values": 1960,
+          "status": "pass"
+        },
+        {
+          "file": "e3_bandwidth.csv",
+          "matched_rows": 200,
+          "archived_rows": 200,
+          "checked_numeric_values": 2800,
+          "status": "pass"
+        }
+      ],
+      "summary_byte_identical": true
+    }
+  ],
+  "finished_at_utc": "2026-10-15T14:44:44.392457+00:00",
+  "status": "pass"
+}
